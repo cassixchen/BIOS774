@@ -1,0 +1,435 @@
+{
+  "evidence": {
+    "evaluate/evaluation_metrics.json": {
+      "data": {
+        "modality": "image",
+        "num_train": 1800,
+        "num_evaluation": 400,
+        "num_synthetic": 400,
+        "real_feature_means": [
+          0.2768934369087219,
+          0.2817699909210205,
+          0.2831392288208008,
+          0.24524196982383728,
+          0.24788996577262878,
+          0.24866975843906403,
+          0.04601461440324783,
+          0.0497480183839798
+        ],
+        "heldout_feature_means": [
+          0.24548335373401642,
+          0.24634627997875214,
+          0.24765178561210632,
+          0.2219811975955963,
+          0.2219630777835846,
+          0.22234734892845154,
+          0.041749194264411926,
+          0.04525992274284363
+        ],
+        "synthetic_to_heldout_feature_difference": 0.08511696755886078,
+        "train_to_heldout_feature_difference": 0.02332310378551483,
+        "heldout_mean_pairwise_distance": 0.3523114214854449,
+        "synthetic_feature_means": [
+          0.421032190322876,
+          0.4341764450073242,
+          0.4255102872848511,
+          0.17696017026901245,
+          0.18093785643577576,
+          0.17949023842811584,
+          0.03682592511177063,
+          0.03938830643892288
+        ],
+        "mean_abs_feature_difference": 0.08285976946353912,
+        "real_mean_pairwise_distance": 0.3753320865724353,
+        "synthetic_mean_pairwise_distance": 0.2732333465694563,
+        "synthetic_to_train_nn_mean": 0.18875298421009368,
+        "synthetic_to_train_nn_min": 0.1399777125735909,
+        "eval_to_train_nn_mean": 0.18307327386760447
+      },
+      "duplicates": []
+    },
+    "generate/training_config.json": {
+      "data": {
+        "modality": "image",
+        "data_dir": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/outputs/final_dataset_3/steps/prepare",
+        "output_dir": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/outputs/final_dataset_3/steps/generate",
+        "epochs": 30,
+        "batch_size": 32,
+        "latent_dim": 64,
+        "hidden_dim": 256,
+        "learning_rate": 0.0001,
+        "beta": 1.0,
+        "num_samples": 400,
+        "preprocessing": "none",
+        "seed": 42,
+        "device": "mps",
+        "n_train": 1800,
+        "n_eval": 200
+      },
+      "duplicates": []
+    },
+    "generate/training_history.csv": {
+      "data": [
+        {
+          "epoch": "1",
+          "train_loss": "1722.5414398871528",
+          "train_reconstruction": "1709.4054519314236",
+          "train_kl": "13.135995381938086",
+          "eval_loss": "1648.879755859375",
+          "eval_reconstruction": "1598.4474560546876",
+          "eval_kl": "50.43228973388672"
+        },
+        {
+          "epoch": "2",
+          "train_loss": "1090.8978705512152",
+          "train_reconstruction": "1010.2168684895834",
+          "train_kl": "80.68100643581815",
+          "eval_loss": "713.8082202148438",
+          "eval_reconstruction": "646.708857421875",
+          "eval_kl": "67.099365234375"
+        },
+        {
+          "epoch": "3",
+          "train_loss": "745.6212269422743",
+          "train_reconstruction": "695.9422897677952",
+          "train_kl": "49.67893676757812",
+          "eval_loss": "556.0340417480469",
+          "eval_reconstruction": "504.31497680664063",
+          "eval_kl": "51.71906036376953"
+        },
+        {
+          "epoch": "4",
+          "train_loss": "629.7492542860243",
+          "train_reconstruction": "579.9242409939236",
+          "train_kl": "49.825016242133245",
+          "eval_loss": "483.784736328125",
+          "eval_reconstruction": "430.73433959960937",
+          "eval_kl": "53.05040222167969"
+        },
+        {
+          "epoch": "5",
+          "train_loss": "563.188653157552",
+          "train_reconstruction": "514.2563023546007",
+          "train_kl": "48.93235049777561",
+          "eval_loss": "447.578173828125",
+          "eval_reconstruction": "394.72023193359377",
+          "eval_kl": "52.857939453125"
+        },
+        {
+          "epoch": "6",
+          "train_loss": "521.4291251627604",
+          "train_reconstruction": "472.2107695855035",
+          "train_kl": "49.218360883924696",
+          "eval_loss": "412.42891357421877",
+          "eval_reconstruction": "365.2021850585937",
+          "eval_kl": "47.226724548339845"
+        },
+        {
+          "epoch": "7",
+          "train_loss": "494.63865356445314",
+          "train_reconstruction": "445.63480387369793",
+          "train_kl": "49.00385006374783",
+          "eval_loss": "394.59428344726564",
+          "eval_reconstruction": "347.78317993164063",
+          "eval_kl": "46.81110198974609"
+        },
+        {
+          "epoch": "8",
+          "train_loss": "473.58185587565106",
+          "train_reconstruction": "423.43970675998264",
+          "train_kl": "50.14215087890625",
+          "eval_loss": "380.59247802734376",
+          "eval_reconstruction": "332.61540771484374",
+          "eval_kl": "47.97706909179688"
+        },
+        {
+          "epoch": "9",
+          "train_loss": "455.4199365234375",
+          "train_reconstruction": "404.47125108506947",
+          "train_kl": "50.94868491278754",
+          "eval_loss": "367.9139453125",
+          "eval_reconstruction": "321.6643017578125",
+          "eval_kl": "46.24964477539063"
+        },
+        {
+          "epoch": "10",
+          "train_loss": "440.0838804796007",
+          "train_reconstruction": "388.4270426432292",
+          "train_kl": "51.65683580186632",
+          "eval_loss": "357.94983154296875",
+          "eval_reconstruction": "310.22864013671875",
+          "eval_kl": "47.7211882019043"
+        },
+        {
+          "epoch": "11",
+          "train_loss": "429.8217046440972",
+          "train_reconstruction": "376.68773776584203",
+          "train_kl": "53.13396708170573",
+          "eval_loss": "349.71384521484373",
+          "eval_reconstruction": "299.42031005859377",
+          "eval_kl": "50.293534393310544"
+        },
+        {
+          "epoch": "12",
+          "train_loss": "414.9810978190104",
+          "train_reconstruction": "360.19830824110244",
+          "train_kl": "54.782790968153215",
+          "eval_loss": "342.2499169921875",
+          "eval_reconstruction": "291.15906005859375",
+          "eval_kl": "51.090859985351564"
+        },
+        {
+          "epoch": "13",
+          "train_loss": "404.4970095486111",
+          "train_reconstruction": "348.2748428005642",
+          "train_kl": "56.22216905381944",
+          "eval_loss": "334.2463391113281",
+          "eval_reconstruction": "283.20587463378905",
+          "eval_kl": "51.04046371459961"
+        },
+        {
+          "epoch": "14",
+          "train_loss": "396.0915960015191",
+          "train_reconstruction": "339.04233778211807",
+          "train_kl": "57.04925698174371",
+          "eval_loss": "328.7729211425781",
+          "eval_reconstruction": "276.28813598632814",
+          "eval_kl": "52.48478790283203"
+        },
+        {
+          "epoch": "15",
+          "train_loss": "388.5158767361111",
+          "train_reconstruction": "330.13910047743053",
+          "train_kl": "58.37677714029948",
+          "eval_loss": "327.70234619140626",
+          "eval_reconstruction": "274.7619250488281",
+          "eval_kl": "52.940418090820316"
+        },
+        {
+          "epoch": "16",
+          "train_loss": "382.9719557020399",
+          "train_reconstruction": "323.51431328667536",
+          "train_kl": "59.457642754448784",
+          "eval_loss": "322.05171142578126",
+          "eval_reconstruction": "268.1625506591797",
+          "eval_kl": "53.889162139892576"
+        },
+        {
+          "epoch": "17",
+          "train_loss": "375.2763559299045",
+          "train_reconstruction": "315.1311770290799",
+          "train_kl": "60.1451793077257",
+          "eval_loss": "317.6387060546875",
+          "eval_reconstruction": "263.31642456054686",
+          "eval_kl": "54.322281188964844"
+        },
+        {
+          "epoch": "18",
+          "train_loss": "372.28271240234375",
+          "train_reconstruction": "311.9544938151042",
+          "train_kl": "60.32821773952908",
+          "eval_loss": "320.7043737792969",
+          "eval_reconstruction": "267.9936798095703",
+          "eval_kl": "52.71069580078125"
+        },
+        {
+          "epoch": "19",
+          "train_loss": "370.7478097873264",
+          "train_reconstruction": "309.5261962890625",
+          "train_kl": "61.22161390516493",
+          "eval_loss": "314.62491821289063",
+          "eval_reconstruction": "260.9771203613281",
+          "eval_kl": "53.64779632568359"
+        },
+        {
+          "epoch": "20",
+          "train_loss": "361.4266247558594",
+          "train_reconstruction": "299.78899237738716",
+          "train_kl": "61.637633361816405",
+          "eval_loss": "311.51997802734377",
+          "eval_reconstruction": "258.0719677734375",
+          "eval_kl": "53.44800765991211"
+        },
+        {
+          "epoch": "21",
+          "train_loss": "355.53870442708336",
+          "train_reconstruction": "294.30094265407985",
+          "train_kl": "61.23776163736979",
+          "eval_loss": "303.9244226074219",
+          "eval_reconstruction": "249.0569482421875",
+          "eval_kl": "54.867479705810545"
+        },
+        {
+          "epoch": "22",
+          "train_loss": "350.7306857638889",
+          "train_reconstruction": "288.33670328776043",
+          "train_kl": "62.39398203531901",
+          "eval_loss": "313.43797119140623",
+          "eval_reconstruction": "255.79895751953126",
+          "eval_kl": "57.63901992797852"
+        },
+        {
+          "epoch": "23",
+          "train_loss": "348.1505105251736",
+          "train_reconstruction": "285.415335015191",
+          "train_kl": "62.73517422146267",
+          "eval_loss": "305.34611572265624",
+          "eval_reconstruction": "248.59711547851563",
+          "eval_kl": "56.74899871826172"
+        },
+        {
+          "epoch": "24",
+          "train_loss": "345.8532982042101",
+          "train_reconstruction": "282.2569740125868",
+          "train_kl": "63.59632442898221",
+          "eval_loss": "299.0193127441406",
+          "eval_reconstruction": "241.92730712890625",
+          "eval_kl": "57.09200378417969"
+        },
+        {
+          "epoch": "25",
+          "train_loss": "338.887900797526",
+          "train_reconstruction": "274.9831236436632",
+          "train_kl": "63.90477832370334",
+          "eval_loss": "297.82016845703123",
+          "eval_reconstruction": "239.4476708984375",
+          "eval_kl": "58.37249969482422"
+        },
+        {
+          "epoch": "26",
+          "train_loss": "336.2281762695313",
+          "train_reconstruction": "271.75085422092013",
+          "train_kl": "64.47732198079427",
+          "eval_loss": "296.478310546875",
+          "eval_reconstruction": "241.11044799804688",
+          "eval_kl": "55.36786376953125"
+        },
+        {
+          "epoch": "27",
+          "train_loss": "334.2672021484375",
+          "train_reconstruction": "269.5146135796441",
+          "train_kl": "64.75258843315972",
+          "eval_loss": "294.67861328125",
+          "eval_reconstruction": "235.83293823242187",
+          "eval_kl": "58.84567535400391"
+        },
+        {
+          "epoch": "28",
+          "train_loss": "330.12878980848524",
+          "train_reconstruction": "264.7485218641493",
+          "train_kl": "65.38026785956488",
+          "eval_loss": "291.5310913085938",
+          "eval_reconstruction": "233.4874774169922",
+          "eval_kl": "58.04361740112304"
+        },
+        {
+          "epoch": "29",
+          "train_loss": "326.6651163736979",
+          "train_reconstruction": "260.86986273871526",
+          "train_kl": "65.79525516086154",
+          "eval_loss": "299.14917724609376",
+          "eval_reconstruction": "242.25969848632812",
+          "eval_kl": "56.889482421875"
+        },
+        {
+          "epoch": "30",
+          "train_loss": "323.6952608235677",
+          "train_reconstruction": "257.89112074110244",
+          "train_kl": "65.80413913302951",
+          "eval_loss": "289.76256591796874",
+          "eval_reconstruction": "230.14811462402344",
+          "eval_kl": "59.61444641113281"
+        }
+      ],
+      "duplicates": []
+    },
+    "prepare/schema.json": {
+      "data": {
+        "id_columns": [
+          "sample_id"
+        ],
+        "label_columns": [],
+        "image_size": 64,
+        "modality": "image",
+        "resize": "aspect-preserving padding",
+        "seed": 42
+      },
+      "duplicates": []
+    },
+    "artifact_audit.json": {
+      "data": {
+        "partitions": {
+          "prepare/train.csv": {
+            "rows": 1800,
+            "missing_ids": 0,
+            "duplicate_ids": 0
+          },
+          "prepare/validation.csv": {
+            "rows": 200,
+            "missing_ids": 0,
+            "duplicate_ids": 0
+          },
+          "prepare/eval.csv": {
+            "rows": 400,
+            "missing_ids": 0,
+            "duplicate_ids": 0
+          }
+        },
+        "alignment": {
+          "prepare": {
+            "partition_overlaps": {
+              "train_validation": 0,
+              "train_eval": 0,
+              "validation_eval": 0
+            }
+          }
+        },
+        "arrays": {},
+        "modality_names": {},
+        "limitations": "Only saved artifacts are audited; finite arrays do not establish numerical accuracy or explain runtime warnings. Missing checks are not evidence of validity."
+      },
+      "duplicates": []
+    },
+    "visual_interpretation.json": {
+      "data": [
+        {
+          "figure": "figures/existing_0.png",
+          "status": "interpreted",
+          "observations": [
+            "The figure is a dense grid of small grayscale synthetic images, with no axes, labels, or numerical scales.",
+            "The tiles vary in brightness and internal texture, but many share a soft, blurred appearance and roughly circular or oval central structures.",
+            "Some tiles have darker borders or rectangular edge patterns. A few appear substantially brighter or darker than others.",
+            "Visible variation is present across tiles, although the repeated coarse patterns make fine differences difficult to distinguish."
+          ],
+          "limitations": [
+            "The small tile size and blur obscure fine detail, making image quality difficult to assess.",
+            "No real-image comparison is displayed, so the grid alone cannot establish fidelity to the dataset or realistic generation.",
+            "The grid cannot establish distribution coverage, memorization, privacy, or clinical utility."
+          ]
+        }
+      ],
+      "duplicates": []
+    }
+  },
+  "figures": [
+    "generate/synthetic_grid.png"
+  ],
+  "warnings": [],
+  "execution_records": [
+    {
+      "id": "prepare",
+      "tool": "prepare_images",
+      "status": "success"
+    },
+    {
+      "id": "generate",
+      "tool": "vae",
+      "status": "success"
+    },
+    {
+      "id": "evaluate",
+      "tool": "evaluate_generation",
+      "status": "success"
+    }
+  ]
+}

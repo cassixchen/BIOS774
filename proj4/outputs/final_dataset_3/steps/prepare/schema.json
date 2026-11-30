@@ -1,0 +1,10 @@
+{
+  "id_columns": [
+    "sample_id"
+  ],
+  "label_columns": [],
+  "image_size": 64,
+  "modality": "image",
+  "resize": "aspect-preserving padding",
+  "seed": 42
+}

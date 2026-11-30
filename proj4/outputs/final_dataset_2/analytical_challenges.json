@@ -1,0 +1,53 @@
+{
+  "challenges": [
+    {
+      "name": "High dimensionality and sparse computation",
+      "evidence": "observed_modalities reports 36,601 RNA features and 111,743 ATAC features, both as sparse_counts; n_samples is 10,970, stored_entry_fraction is 0.0697282022701085, and dense_float32_bytes is 6,509,334,720.",
+      "severity": "high",
+      "implication": "Representation learning must accommodate sparse, high-dimensional inputs and control memory use; feature selection and dimensionality choices can affect the heterogeneity retained."
+    },
+    {
+      "name": "Variation in measurement depth and detected features",
+      "evidence": "For source_inspection.sampled_cells of 1,000, RNA library size has p10 997.9 and p90 5,186.3, while ATAC total counts have p10 7,166.5 and p90 40,337.6; detected genes have p10 644 and p90 2,317.2, and detected peaks have p10 3,216.7 and p90 13,943.3.",
+      "severity": "high",
+      "implication": "Technical depth and detection differences may influence low-dimensional structure and modality comparisons, so their association with representations warrants assessment. These statistics describe a sample, not necessarily all cells."
+    },
+    {
+      "name": "Integrating modalities with different measurement properties",
+      "evidence": "observed_modalities identifies sparse RNA and ATAC counts with 36,601 and 111,743 features respectively; source_inspection.supported_preprocessing lists distinct RNA normalization and ATAC transformation options.",
+      "severity": "high",
+      "implication": "Differences in feature space, depth, and transformations can affect each modality's contribution to an integrated representation and complicate comparisons between representations."
+    },
+    {
+      "name": "Rare and unevenly represented annotation groups",
+      "evidence": "discovery.tables reports 61 predicted_cell_type values, with top-label counts ranging from 3,464 to 9 among the listed labels; predicted_cell_type_broad has 18 values, including several with one cell.",
+      "severity": "medium",
+      "implication": "Dominant populations can drive global comparisons, while structure associated with small predicted groups may be unstable or difficult to assess."
+    },
+    {
+      "name": "Limited independence of annotation-based assessment",
+      "evidence": "annotation_provenance.method is CellTypist, source_modality is RNA expression, and limitation states that the predicted annotations are not independent ground truth and that broad and detailed predictions were generated independently; discovery.label_candidates identifies both annotation columns as predicted.",
+      "severity": "medium",
+      "implication": "Agreement with these annotations is descriptive rather than definitive validation, and assessing RNA and ATAC representations against RNA-derived predictions may favor RNA-associated structure."
+    },
+    {
+      "name": "Unresolved technical batch structure",
+      "evidence": "batch_metadata is null, discovery.batch_candidates and discovery.batch_checks are empty, and batch_assessment.status is insufficient_information.",
+      "severity": "medium",
+      "implication": "Technical batch effects cannot be established or ruled out from the supplied evidence; unrecognized technical variation could influence the learned structure."
+    }
+  ],
+  "constraints": [
+    "Preserve raw count matrices in sparse form; bounded dense subsets or minibatches are permitted.",
+    "Preserve cell alignment across RNA, ATAC, and any annotations when comparing or integrating representations.",
+    "If data partitions are used for model selection or evaluation, fit learned preprocessing on the appropriate training cells and avoid using held-out outcomes for selection.",
+    "Treat predicted annotations as annotations rather than assumed targets or independent ground truth."
+  ],
+  "uncertainties": [
+    "The reported per-cell depth and detection distributions are based on 1,000 sampled cells; their sampling procedure and representativeness are not provided.",
+    "No verified batch groups are available, so the presence, magnitude, and source of batch effects remain unknown.",
+    "The inspection establishes shared barcodes and verified pairing, but does not establish biological interpretation or independent accuracy of the predicted annotations.",
+    "The source and biological replication structure are not described sufficiently to assess generalizability beyond the observed cells.",
+    "No objective-specific criterion for comparing representation quality is specified."
+  ]
+}

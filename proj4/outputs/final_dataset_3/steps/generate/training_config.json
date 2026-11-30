@@ -1,0 +1,17 @@
+{
+  "modality": "image",
+  "data_dir": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/outputs/final_dataset_3/steps/prepare",
+  "output_dir": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/outputs/final_dataset_3/steps/generate",
+  "epochs": 30,
+  "batch_size": 32,
+  "latent_dim": 64,
+  "hidden_dim": 256,
+  "learning_rate": 0.0001,
+  "beta": 1.0,
+  "num_samples": 400,
+  "preprocessing": "none",
+  "seed": 42,
+  "device": "mps",
+  "n_train": 1800,
+  "n_eval": 200
+}

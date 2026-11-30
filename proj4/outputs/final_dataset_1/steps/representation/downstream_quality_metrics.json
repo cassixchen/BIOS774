@@ -1,0 +1,45 @@
+{
+  "n_paired_samples": 500,
+  "interpretation": "Exact paired-row matching; similar nonmatching samples count as incorrect",
+  "mod1_to_mod2": {
+    "recall_at_1": 0.048,
+    "recall_at_5": 0.208,
+    "recall_at_10": 0.322,
+    "recall_at_20": 0.462,
+    "recall_at_50": 0.674,
+    "recall_at_100": 0.816,
+    "median_rank": 24.0,
+    "mean_rank": 59.632,
+    "mean_reciprocal_rank": 0.1350927385775103
+  },
+  "mod2_to_mod1": {
+    "recall_at_1": 0.058,
+    "recall_at_5": 0.204,
+    "recall_at_10": 0.304,
+    "recall_at_20": 0.444,
+    "recall_at_50": 0.674,
+    "recall_at_100": 0.82,
+    "median_rank": 26.0,
+    "mean_rank": 59.75,
+    "mean_reciprocal_rank": 0.1396872675882373
+  },
+  "mean_bidirectional": {
+    "recall_at_1": 0.053000000000000005,
+    "recall_at_5": 0.206,
+    "recall_at_10": 0.313,
+    "recall_at_20": 0.453,
+    "recall_at_50": 0.674,
+    "recall_at_100": 0.818,
+    "mean_reciprocal_rank": 0.1373900030828738,
+    "median_rank": 25.0
+  },
+  "random_recall_baseline": {
+    "recall_at_1": 0.002,
+    "recall_at_5": 0.01,
+    "recall_at_10": 0.02,
+    "recall_at_20": 0.04,
+    "recall_at_50": 0.1,
+    "recall_at_100": 0.2
+  },
+  "source": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/outputs/final_dataset_1/steps/representation/eval_embeddings.csv"
+}

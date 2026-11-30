@@ -1,0 +1,17 @@
+[
+  {
+    "id": "prepare",
+    "tool": "prepare_images",
+    "status": "success"
+  },
+  {
+    "id": "generate",
+    "tool": "vae",
+    "status": "success"
+  },
+  {
+    "id": "evaluate",
+    "tool": "evaluate_generation",
+    "status": "success"
+  }
+]

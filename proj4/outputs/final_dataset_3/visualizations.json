@@ -1,0 +1,8 @@
+[
+  {
+    "path": "figures/existing_0.png",
+    "source": "generate/synthetic_grid.png",
+    "kind": "existing",
+    "caption": "generate \u2014 synthetic grid"
+  }
+]

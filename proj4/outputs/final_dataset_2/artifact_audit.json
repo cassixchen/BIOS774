@@ -1,0 +1,128 @@
+{
+  "partitions": {
+    "prepare/train.csv": {
+      "rows": 3000,
+      "missing_ids": 0,
+      "duplicate_ids": 0
+    },
+    "prepare/validation.csv": {
+      "rows": 500,
+      "missing_ids": 0,
+      "duplicate_ids": 0
+    },
+    "prepare/eval.csv": {
+      "rows": 500,
+      "missing_ids": 0,
+      "duplicate_ids": 0
+    },
+    "rna/train.csv": {
+      "rows": 3000,
+      "missing_ids": 0,
+      "duplicate_ids": 0
+    },
+    "rna/eval.csv": {
+      "rows": 500,
+      "missing_ids": 0,
+      "duplicate_ids": 0
+    },
+    "atac/train.csv": {
+      "rows": 3000,
+      "missing_ids": 0,
+      "duplicate_ids": 0
+    },
+    "atac/eval.csv": {
+      "rows": 500,
+      "missing_ids": 0,
+      "duplicate_ids": 0
+    },
+    "integrated/train.csv": {
+      "rows": 3000,
+      "missing_ids": 0,
+      "duplicate_ids": 0
+    },
+    "integrated/eval.csv": {
+      "rows": 500,
+      "missing_ids": 0,
+      "duplicate_ids": 0
+    }
+  },
+  "alignment": {
+    "prepare": {
+      "partition_overlaps": {
+        "train_validation": 0,
+        "train_eval": 0,
+        "validation_eval": 0
+      }
+    },
+    "rna": {
+      "partition_overlaps": {
+        "train_eval": 0
+      }
+    },
+    "atac": {
+      "partition_overlaps": {
+        "train_eval": 0
+      }
+    },
+    "integrated": {
+      "partition_overlaps": {
+        "train_eval": 0
+      }
+    },
+    "adapted_views_train": {
+      "matched_id_order": true
+    },
+    "adapted_views_eval": {
+      "matched_id_order": true
+    }
+  },
+  "arrays": {
+    "rna/train.csv": {
+      "shape": [
+        3000,
+        50
+      ],
+      "finite": true
+    },
+    "rna/eval.csv": {
+      "shape": [
+        500,
+        50
+      ],
+      "finite": true
+    },
+    "atac/train.csv": {
+      "shape": [
+        3000,
+        50
+      ],
+      "finite": true
+    },
+    "atac/eval.csv": {
+      "shape": [
+        500,
+        50
+      ],
+      "finite": true
+    },
+    "integrated/train.csv": {
+      "shape": [
+        3000,
+        100
+      ],
+      "finite": true
+    },
+    "integrated/eval.csv": {
+      "shape": [
+        500,
+        100
+      ],
+      "finite": true
+    }
+  },
+  "modality_names": {
+    "mod1": "RNA",
+    "mod2": "ATAC"
+  },
+  "limitations": "Only saved artifacts are audited; finite arrays do not establish numerical accuracy or explain runtime warnings. Missing checks are not evidence of validity."
+}

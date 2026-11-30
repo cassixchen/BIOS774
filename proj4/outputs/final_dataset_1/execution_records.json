@@ -1,0 +1,22 @@
+[
+  {
+    "id": "prepare",
+    "tool": "prepare_image_text",
+    "status": "success"
+  },
+  {
+    "id": "representation",
+    "tool": "representation",
+    "status": "success"
+  },
+  {
+    "id": "correspondence",
+    "tool": "evaluate_representation",
+    "status": "success"
+  },
+  {
+    "id": "retrieval",
+    "tool": "evaluate_retrieval",
+    "status": "success"
+  }
+]

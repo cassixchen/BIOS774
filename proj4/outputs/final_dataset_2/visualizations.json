@@ -1,0 +1,20 @@
+[
+  {
+    "path": "figures/rna_atac_integration_umap_eval.png",
+    "source": "integrated_umap/umap_eval_2d.png",
+    "kind": "existing",
+    "caption": "RNA\u2013ATAC Integration \u2014 UMAP (Evaluation)"
+  },
+  {
+    "path": "figures/atac_umap_eval.png",
+    "source": "atac_umap/umap_eval_2d.png",
+    "kind": "existing",
+    "caption": "ATAC \u2014 UMAP (Evaluation)"
+  },
+  {
+    "path": "figures/rna_umap_eval.png",
+    "source": "rna_umap/umap_eval_2d.png",
+    "kind": "existing",
+    "caption": "RNA \u2014 UMAP (Evaluation)"
+  }
+]

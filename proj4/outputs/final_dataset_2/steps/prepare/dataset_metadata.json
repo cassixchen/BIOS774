@@ -1,0 +1,86 @@
+{
+  "dataset": "10x Genomics 10k PBMC Multiome",
+  "source": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_2/filtered_feature_bc_matrix.h5",
+  "train_rows": 3000,
+  "eval_rows": 500,
+  "validation_rows": 500,
+  "paired_by": "cell barcode",
+  "has_cell_type_labels": false,
+  "rna_features_selected": 2000,
+  "atac_peaks_selected": 12000,
+  "rna_components": 50,
+  "atac_components": 50,
+  "rna_normalization": "library-log1p",
+  "rna_feature_selection": "variance",
+  "atac_feature_selection": "frequency",
+  "atac_transform": "tfidf",
+  "selection_and_fitting": "train only",
+  "svd_diagnostics": {
+    "RNA": {
+      "selected_algorithm": "arpack",
+      "attempts": [
+        {
+          "algorithm": "randomized",
+          "runtime_warnings": [
+            "divide by zero encountered in matmul",
+            "overflow encountered in matmul",
+            "invalid value encountered in matmul"
+          ],
+          "finite_outputs": true
+        },
+        {
+          "algorithm": "arpack",
+          "runtime_warnings": [],
+          "finite_outputs": true
+        }
+      ],
+      "explained_variance_ratio_sum": 0.2428905442618587
+    },
+    "ATAC": {
+      "selected_algorithm": "arpack",
+      "attempts": [
+        {
+          "algorithm": "randomized",
+          "runtime_warnings": [
+            "divide by zero encountered in matmul",
+            "overflow encountered in matmul",
+            "invalid value encountered in matmul"
+          ],
+          "finite_outputs": true
+        },
+        {
+          "algorithm": "arpack",
+          "runtime_warnings": [],
+          "finite_outputs": true
+        }
+      ],
+      "explained_variance_ratio_sum": 0.2844496746379954
+    }
+  },
+  "seed": 42,
+  "limitations": [
+    "No ground-truth cell-type labels in this file",
+    "RNA/ATAC SVD features are fixed before neural representation learning"
+  ],
+  "annotation_sources": [
+    {
+      "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_2/cell_annotations.csv",
+      "identifier": "barcode",
+      "columns": [
+        "predicted_cell_type",
+        "predicted_cell_type_broad",
+        "confidence",
+        "confidence_broad"
+      ],
+      "matched": 10970,
+      "unmatched_samples": 0
+    }
+  ],
+  "annotation_columns": [
+    "predicted_cell_type",
+    "predicted_cell_type_broad",
+    "confidence",
+    "confidence_broad"
+  ],
+  "has_predicted_labels": true
+}

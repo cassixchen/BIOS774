@@ -1,0 +1,166 @@
+{
+  "objective_interpretation": "Explore cellular heterogeneity using matched low-dimensional RNA, ATAC and balanced RNA\u2013ATAC representations from the same paired cells. Compare local structure and its preservation within each view, while treating RNA-derived predicted annotations as descriptive visualization metadata.",
+  "steps": [
+    {
+      "id": "prepare",
+      "tool": "prepare_rna_atac",
+      "inputs": [
+        "source"
+      ],
+      "parameters": {
+        "train_size": 3000,
+        "validation_size": 500,
+        "eval_size": 500,
+        "seed": 42,
+        "rna_components": 50,
+        "atac_components": 50
+      },
+      "rationale": "Prepare a reproducible, tractable subset of paired cells using the rna_atac pipeline format. Preserve sparse raw counts, barcode alignment and disjoint partitions; fit feature selection and modality-specific transforms and SVD on training cells only. RNA library-size normalization is motivated by the sampled depth variation, while ATAC TF-IDF addresses its distinct measurement properties. The fixed configuration needs no model selection; reserve final evaluation cells for the prespecified assessment. The subset and 50 components per modality limit computation on the 10-core, 24 GiB host."
+    },
+    {
+      "id": "rna",
+      "tool": "adapt_features",
+      "inputs": [
+        "prepare"
+      ],
+      "parameters": {
+        "view": "mod1",
+        "label_column": "predicted_cell_type_broad"
+      },
+      "rationale": "Select the RNA view with aligned cell identifiers. Use the discovered broad predicted annotation only for post-hoc plots, never as a fitting target."
+    },
+    {
+      "id": "atac",
+      "tool": "adapt_features",
+      "inputs": [
+        "prepare"
+      ],
+      "parameters": {
+        "view": "mod2",
+        "label_column": "predicted_cell_type_broad"
+      },
+      "rationale": "Select the paired ATAC view and the same annotation column so that comparisons refer to matching cells and plot metadata."
+    },
+    {
+      "id": "integrated",
+      "tool": "adapt_features",
+      "inputs": [
+        "prepare"
+      ],
+      "parameters": {
+        "view": "integrated",
+        "label_column": "predicted_cell_type_broad"
+      },
+      "rationale": "Use the train-scaled concatenation with equal nominal block weights as a simple integration baseline. Equal nominal weights do not establish equal biological contributions."
+    },
+    {
+      "id": "rna_umap",
+      "tool": "umap",
+      "inputs": [
+        "rna"
+      ],
+      "parameters": {
+        "preprocessing": "none",
+        "n_neighbors": 15,
+        "min_dist": 0.1,
+        "metric": "euclidean",
+        "random_state": 42
+      },
+      "rationale": "Learn a reproducible nonlinear neighborhood view and transform held-out cells. The matched settings across views support comparison; no additional scaling is applied to already adapted features."
+    },
+    {
+      "id": "atac_umap",
+      "tool": "umap",
+      "inputs": [
+        "atac"
+      ],
+      "parameters": {
+        "preprocessing": "none",
+        "n_neighbors": 15,
+        "min_dist": 0.1,
+        "metric": "euclidean",
+        "random_state": 42
+      },
+      "rationale": "Use the same neighborhood scale, distance and seed as the RNA view to examine ATAC structure under a matched method."
+    },
+    {
+      "id": "integrated_umap",
+      "tool": "umap",
+      "inputs": [
+        "integrated"
+      ],
+      "parameters": {
+        "preprocessing": "none",
+        "n_neighbors": 15,
+        "min_dist": 0.1,
+        "metric": "euclidean",
+        "random_state": 42
+      },
+      "rationale": "Apply the same method to the balanced concatenation, preserving its train-fitted scaling and nominal modality weights."
+    },
+    {
+      "id": "rna_evaluation",
+      "tool": "evaluate_embeddings",
+      "inputs": [
+        "rna",
+        "rna_umap"
+      ],
+      "parameters": {
+        "n_neighbors": 15
+      },
+      "rationale": "Assess training and held-out trustworthiness at the matched neighborhood scale. It measures preservation of RNA-view reference neighborhoods; inspect the resulting plots descriptively."
+    },
+    {
+      "id": "atac_evaluation",
+      "tool": "evaluate_embeddings",
+      "inputs": [
+        "atac",
+        "atac_umap"
+      ],
+      "parameters": {
+        "n_neighbors": 15
+      },
+      "rationale": "Assess preservation of ATAC-view reference neighborhoods using the same metric and neighborhood size, alongside descriptive inspection of the plots."
+    },
+    {
+      "id": "integrated_evaluation",
+      "tool": "evaluate_embeddings",
+      "inputs": [
+        "integrated",
+        "integrated_umap"
+      ],
+      "parameters": {
+        "n_neighbors": 15
+      },
+      "rationale": "Assess preservation of the integrated view's own reference neighborhoods. Compare the patterns with the unimodal views, without treating trustworthiness as a common biological ground truth or proof of integration superiority."
+    }
+  ],
+  "rejected_methods": [
+    {
+      "method": "representation",
+      "reason": "A trained contrastive or self-supervised model adds complexity and optimizes a different objective; the balanced concatenation is a sufficient initial integration baseline for the requested exploratory comparison."
+    },
+    {
+      "method": "pca",
+      "reason": "The preparation already produces modality-specific SVD features; matched UMAP views directly address the requested neighborhood visualization without an additional set of diagnostic plots."
+    },
+    {
+      "method": "tsne, mds, lapleigen, isomap, lle and kernelpca",
+      "reason": "Additional embedding methods are not necessary for the initial comparison; several are costly or lack held-out transformation."
+    },
+    {
+      "method": "generative models and supervised representation learning",
+      "reason": "Generation is outside the objective, and the available annotations are predictions rather than independent ground-truth targets."
+    }
+  ],
+  "limitations": [
+    "Trustworthiness measures preservation relative to each view's own prepared features; its values do not establish biological validity or directly prove that one modality or integration is superior.",
+    "Broad annotations were predicted from RNA and are not independent ground truth. Their agreement with RNA, ATAC or integrated structure is descriptive and may favor RNA-associated patterns.",
+    "Rare predicted groups may be absent or unstable in the subset. Visible separation alone does not establish cell populations, trajectories or other biological conclusions.",
+    "Depth and detection differences may shape the embeddings, but the supplied executable contracts do not provide a dedicated depth-association diagnostic. The reported depth distributions come from a 1,000-cell sample of unknown representativeness.",
+    "No verified batch groups or biological replication structure are available, so technical confounding and generalizability cannot be assessed.",
+    "The preparation contract does not expose normalization, feature-selection or ATAC transform choices as parameters. Their actual settings must be confirmed during independent host validation; the proposal does not assert that a particular option is configurable through this contract.",
+    "The integration is a balanced feature concatenation, not evidence of learned cross-modal alignment. No independent biological validation or paired-retrieval assessment is included.",
+    "No results or held-out outcomes have been accessed. Any revision should use validation evidence or execution failures, with the final evaluation partition kept out of model selection."
+  ]
+}

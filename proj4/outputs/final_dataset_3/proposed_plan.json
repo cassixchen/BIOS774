@@ -1,0 +1,70 @@
+{
+  "objective_interpretation": "Propose an unconditional image generator that learns an approximate distribution of the observed radiological images, then assess the fidelity, diversity and possible memorization of its synthetic samples. The available image-text data support image-only generation; text conditioning is not requested.",
+  "steps": [
+    {
+      "id": "prepare",
+      "tool": "prepare_images",
+      "inputs": [
+        "source"
+      ],
+      "parameters": {
+        "train_size": 1800,
+        "validation_size": 200,
+        "eval_size": 400,
+        "size": 64,
+        "seed": 42
+      },
+      "rationale": "Prepare a bounded subset as RGB pixel tables, preserving aspect ratios through padding and leaving raw images unchanged. The 2400 images require 29491200 pixel values, within the 30000000-value limit. Training comes from the official train partition; validation and final evaluation are disjoint subsets of official valid. Captions are unused, so the reported caption discrepancy does not determine image eligibility, but unreadable images and any exclusions should be recorded."
+    },
+    {
+      "id": "generate",
+      "tool": "vae",
+      "inputs": [
+        "prepare"
+      ],
+      "parameters": {
+        "modality": "image",
+        "epochs": 30,
+        "batch_size": 32,
+        "hidden_dim": 256,
+        "learning_rate": 0.0001,
+        "num_samples": 400,
+        "preprocessing": "none",
+        "seed": 42,
+        "latent_dim": 64,
+        "beta": 1
+      },
+      "rationale": "A convolutional VAE is a comparatively simple unconditional baseline. Small batches and a bounded subset limit memory and runtime on the available host. Use validation data for monitoring or any bounded revision where supported; freeze the choice before final evaluation. A short, low-resolution run is exploratory and does not establish realistic generation."
+    },
+    {
+      "id": "evaluate",
+      "tool": "evaluate_generation",
+      "inputs": [
+        "prepare",
+        "generate"
+      ],
+      "parameters": {
+        "modality": "image"
+      },
+      "rationale": "Compare synthetic and final held-out image summary statistics against the train-to-held-out real-data baseline, and examine distances to training images as a limited memorization signal. Compare generated image grids for visible fidelity and diversity. Summary statistics and nearest-neighbor distances do not establish clinical realism or privacy; final evaluation must not guide model selection."
+    }
+  ],
+  "rejected_methods": [
+    {
+      "method": "gan, diffusion and flow",
+      "reason": "A single VAE is sufficient as an initial exploratory baseline. Additional generative models increase computation and selection complexity without evidence that they are needed; a bounded alternative may be proposed later using validation evidence."
+    },
+    {
+      "method": "prepare_image_text and multimodal representation methods",
+      "reason": "The objective does not request caption conditioning or cross-modal representations. Encoded image features are not the RGB pixel tables required by the image generators."
+    }
+  ],
+  "limitations": [
+    "The registered generators produce only 28, 32 or 64 pixel square images; resizing and padding can obscure radiological detail and introduce artifacts. Realistic or clinically usable images cannot be assured.",
+    "The registered evaluation provides summary statistics, a real-data baseline and training nearest-neighbor distances, but does not establish domain-aware realism, full distribution coverage, privacy or clinical utility. Expert review and additional validated assessment would be needed outside the supplied contracts.",
+    "Image IDs do not establish patient, study or source independence; near-duplicate or related images across partitions could make final evaluation optimistic. Technical and source variation are unknown.",
+    "The modality and anatomy distribution is not established, and the bounded subset may underrepresent uncommon image types. Image readability was checked only on samples.",
+    "The validation caption discrepancy should be reconciled before any future paired image-text use. Captions and annotations are not used in this image-only plan.",
+    "The plan has not been executed, and no results or claims of successful generation are available."
+  ]
+}

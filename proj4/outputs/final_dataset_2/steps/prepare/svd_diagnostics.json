@@ -1,0 +1,42 @@
+{
+  "RNA": {
+    "selected_algorithm": "arpack",
+    "attempts": [
+      {
+        "algorithm": "randomized",
+        "runtime_warnings": [
+          "divide by zero encountered in matmul",
+          "overflow encountered in matmul",
+          "invalid value encountered in matmul"
+        ],
+        "finite_outputs": true
+      },
+      {
+        "algorithm": "arpack",
+        "runtime_warnings": [],
+        "finite_outputs": true
+      }
+    ],
+    "explained_variance_ratio_sum": 0.2428905442618587
+  },
+  "ATAC": {
+    "selected_algorithm": "arpack",
+    "attempts": [
+      {
+        "algorithm": "randomized",
+        "runtime_warnings": [
+          "divide by zero encountered in matmul",
+          "overflow encountered in matmul",
+          "invalid value encountered in matmul"
+        ],
+        "finite_outputs": true
+      },
+      {
+        "algorithm": "arpack",
+        "runtime_warnings": [],
+        "finite_outputs": true
+      }
+    ],
+    "explained_variance_ratio_sum": 0.2844496746379954
+  }
+}

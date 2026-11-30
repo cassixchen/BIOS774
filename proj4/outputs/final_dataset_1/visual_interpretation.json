@@ -1,0 +1,42 @@
+[
+  {
+    "figure": "figures/plot_0_retrieval.png",
+    "status": "interpreted",
+    "observations": [
+      "The plot shows recall against K for image-to-text retrieval, text-to-image retrieval, and a random recall baseline.",
+      "Recall increases with K in both retrieval directions. The two retrieval curves are close throughout and remain above the displayed random baseline."
+    ],
+    "limitations": [
+      "The plot does not show uncertainty intervals or the distribution of ranks.",
+      "Recall reflects recovery of the recorded paired target; the figure does not establish whether other retrieved items are relevant.",
+      "The displayed performance depends on the candidate pool and does not by itself establish clinical usefulness or generalization."
+    ]
+  },
+  {
+    "figure": "figures/plot_3_cosine.png",
+    "status": "interpreted",
+    "observations": [
+      "The bar chart compares mean cosine similarity for matched and unmatched image-text pairs.",
+      "The matched mean is visibly higher than the unmatched mean, which is near zero.",
+      "This mean difference is consistent with the retrieval curves being above the random baseline in the preceding figure."
+    ],
+    "limitations": [
+      "The chart shows means without distributions, uncertainty intervals, or a discrimination threshold; it does not reveal how much individual matched and unmatched scores overlap.",
+      "The figure does not specify how unmatched pairs were sampled, so performance on difficult mismatches cannot be assessed."
+    ]
+  },
+  {
+    "figure": "figures/existing_0.png",
+    "status": "interpreted",
+    "observations": [
+      "The scatter plot shows image and text evaluation embeddings projected onto shared principal components PC1 and PC2.",
+      "The two modalities overlap substantially in the central region, with both extending into surrounding areas.",
+      "Several points lie far from the central concentration, including text points toward the left and lower edges."
+    ],
+    "limitations": [
+      "A two-dimensional projection can conceal structure present in the full embedding space.",
+      "The points are not linked by pair, so the plot does not show whether individual matched image-text pairs are close.",
+      "Visual overlap alone does not quantitatively validate correspondence or retrieval performance."
+    ]
+  }
+]

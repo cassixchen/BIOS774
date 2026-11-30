@@ -1,0 +1,34 @@
+{
+  "partitions": {
+    "prepare/train.csv": {
+      "rows": 4000,
+      "missing_ids": 0,
+      "duplicate_ids": 0
+    },
+    "prepare/validation.csv": {
+      "rows": 500,
+      "missing_ids": 0,
+      "duplicate_ids": 0
+    },
+    "prepare/eval.csv": {
+      "rows": 500,
+      "missing_ids": 0,
+      "duplicate_ids": 0
+    }
+  },
+  "alignment": {
+    "prepare": {
+      "partition_overlaps": {
+        "train_validation": 0,
+        "train_eval": 0,
+        "validation_eval": 0
+      }
+    }
+  },
+  "arrays": {},
+  "modality_names": {
+    "mod1": "Image",
+    "mod2": "Text"
+  },
+  "limitations": "Only saved artifacts are audited; finite arrays do not establish numerical accuracy or explain runtime warnings. Missing checks are not evidence of validity."
+}

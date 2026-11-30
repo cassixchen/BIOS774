@@ -1,0 +1,81 @@
+{
+  "objective_assessment": "addressed",
+  "evidence_strength": "limited",
+  "scientific_validity": "not_established",
+  "outstanding_challenges": [
+    "Numerical warnings during embedding evaluation remain unexplained, so the accuracy of the reported metrics is uncertain.",
+    "The biological meaning of the observed structure and the contribution of each modality to the integrated view remain unresolved.",
+    "Depth effects, technical batch effects, rare-group stability, and generalizability have not been established."
+  ],
+  "findings": [
+    {
+      "interpretation": "The requested exploratory comparison was completed: execution records report success for all steps, and the audited RNA, ATAC, and integrated representations contain finite values for matched cells. Success and objective coverage do not by themselves establish scientific validity. The integrated representation is a train-standardized, nominally balanced concatenation and serves as a simple baseline, not a learned cross-modal alignment.",
+      "evidence": [
+        "artifact_audit.json",
+        "rna/schema.json",
+        "atac/schema.json",
+        "integrated/schema.json"
+      ]
+    },
+    {
+      "interpretation": "At 15 neighbors, evaluation trustworthiness was 0.814 for RNA, 0.832 for ATAC, and 0.833 for the integrated view; training values were 0.754, 0.825, and 0.760, respectively. Each score measures preservation relative to its own view's prepared features, so these values do not establish a common biological ranking or prove integration superiority. The higher evaluation than training scores, particularly for RNA and integration, should not be interpreted as improved generalization without accounting for the different partition sizes and reference neighborhoods.",
+      "evidence": [
+        "rna_evaluation/embedding_evaluation.json",
+        "atac_evaluation/embedding_evaluation.json",
+        "integrated_evaluation/embedding_evaluation.json"
+      ]
+    },
+    {
+      "interpretation": "On 498 evaluation cells, broad predicted-label silhouette and 15-neighbor purity were 0.082 and 0.876 for RNA, -0.042 and 0.795 for ATAC, and 0.168 and 0.899 for integration. Thus the integrated view showed the strongest descriptive annotation association, while ATAC had higher training trustworthiness than either other view. These metrics measure different properties; purity depends on class prevalence, and the RNA-derived predictions are not independent ground truth. Two cells were excluded from each annotation assessment.",
+      "evidence": [
+        "rna_umap/annotation_metrics.json",
+        "atac_umap/annotation_metrics.json",
+        "integrated_umap/annotation_metrics.json",
+        "rna_evaluation/embedding_evaluation.json",
+        "atac_evaluation/embedding_evaluation.json",
+        "integrated_evaluation/embedding_evaluation.json"
+      ]
+    },
+    {
+      "interpretation": "The supplied visual interpretation reports broad T-cell-labeled regions and partially separated monocyte-labeled regions in all three views. B-cell-labeled points appear more distinctly separated in RNA and integration than in ATAC, consistent with the weaker ATAC annotation metrics. These are visible patterns of predicted labels, not established cell populations or evidence of cross-modal biological alignment. All three evaluation figures were reported as interpreted; their independent UMAP coordinates and distances cannot be compared directly.",
+      "evidence": [
+        "visual_interpretation.json",
+        "rna_umap/annotation_metrics.json",
+        "atac_umap/annotation_metrics.json",
+        "integrated_umap/annotation_metrics.json"
+      ]
+    },
+    {
+      "interpretation": "The audit reports disjoint training, validation, and evaluation partitions of 3,000, 500, and 500 cells, with matched order across adapted views. Preparation reports train-only fitting and selection. The fixed configuration was specified before the reported evaluation; there is no supplied evidence of held-out outcome tuning.",
+      "evidence": [
+        "artifact_audit.json",
+        "prepare/dataset_metadata.json"
+      ]
+    },
+    {
+      "interpretation": "Randomized SVD attempts produced divide-by-zero, overflow, and invalid-operation warnings; ARPACK was selected afterward with finite outputs and no reported warnings. Similar numerical warnings were also reported during all three embedding evaluations. Finite saved arrays do not establish numerical accuracy or explain those evaluation warnings. The selected 50-component SVDs reported explained-variance sums of approximately 24.3% for RNA and 28.4% for ATAC.",
+      "evidence": [
+        "prepare/svd_diagnostics.json",
+        "artifact_audit.json",
+        "rna_evaluation/embedding_evaluation.json",
+        "atac_evaluation/embedding_evaluation.json",
+        "integrated_evaluation/embedding_evaluation.json"
+      ]
+    }
+  ],
+  "limitations": [
+    "The 4,000-cell subset and a single seed provide no uncertainty intervals or assessment of stability across samples or embedding runs.",
+    "Predicted annotations originate from RNA, may favor RNA-associated structure, and do not independently validate cell identities. Rare labels can be absent or unstable in the subset.",
+    "Trustworthiness assesses local preservation within each prepared view, not biological truth, paired retrieval, or equal contributions of RNA and ATAC.",
+    "No verified batch groups or biological replication structure are supplied, and depth-association diagnostics are unavailable.",
+    "The supplied visual interpretation covers the three evaluation figures; it does not provide interpretation of the training figures."
+  ],
+  "next_steps": [
+    "Investigate the evaluation-time numerical warnings and independently verify metric calculations before relying on small differences.",
+    "Assess depth associations, rare-group representation, and stability across seeds or resamples using appropriate training and validation data.",
+    "If stronger biological claims or integration benefits are sought, assess independent annotations or other biological evidence and a prespecified paired-modality metric.",
+    "Use validation evidence for any model or preprocessing revisions, and reserve independent test data for final evaluation; do not tune on the reported held-out outcomes."
+  ],
+  "status": "completed",
+  "failed_steps": []
+}

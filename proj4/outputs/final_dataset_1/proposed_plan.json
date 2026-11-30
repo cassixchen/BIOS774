@@ -1,0 +1,80 @@
+{
+  "objective_interpretation": "Propose a paired image-text representation that measures correspondence on unseen pairs, distinguishes matched from sampled unmatched pairs, and supports retrieval in both directions. Final evaluation uses an untouched subset of the official validation split.",
+  "steps": [
+    {
+      "id": "prepare",
+      "tool": "prepare_image_text",
+      "inputs": [
+        "source"
+      ],
+      "parameters": {
+        "train_size": 4000,
+        "validation_size": 500,
+        "eval_size": 500,
+        "seed": 42,
+        "image_encoder": "resnet18",
+        "device": "auto"
+      },
+      "rationale": "The image_text pipeline accepts the observed image and text modalities and produces aligned numerical features. Draw training and validation pairs from official train and final test pairs from official valid, fitting text transforms on training only. Reconcile and report the flagged invalid or duplicate row and blank caption without silently discarding pairs. The 5,000-pair budget is below the 10,000-pair policy and limits image encoding and retrieval cost on the 24 GiB host. ResNet18 supplies semantic image features if its weights are available; its frozen image features are distinct from the subsequently trained projection encoders."
+    },
+    {
+      "id": "representation",
+      "tool": "representation",
+      "inputs": [
+        "prepare"
+      ],
+      "parameters": {
+        "method": "contrastive",
+        "encoder1": "linear",
+        "encoder2": "linear",
+        "epochs": 20,
+        "batch_size": 128,
+        "latent_dim": 64,
+        "seed": 42
+      },
+      "rationale": "A simple pair of linear projection encoders trained with symmetric contrastive learning directly targets cross-modal alignment. Aligned rows are positives and other rows in the batch serve as negatives; some may be plausible matches. The contrastive temperature affects score concentration but is not exposed in the supplied contract. Use the reserved validation partition for any supported training monitoring, with bounded revisions only on validation evidence; do not select or tune using final test results."
+    },
+    {
+      "id": "correspondence",
+      "tool": "evaluate_representation",
+      "inputs": [
+        "prepare",
+        "representation"
+      ],
+      "parameters": {},
+      "rationale": "On final eval, report positive and sampled-negative cosine means and their gap, plus the pairwise AUC estimate: AUC describes how often a positive pair scores above a sampled negative, rather than performance at a specified operating threshold. Alignment, uniformity and effective rank provide context for the learned geometry. Preserve paired row order and produce the final-evaluation embeddings required for retrieval."
+    },
+    {
+      "id": "retrieval",
+      "tool": "evaluate_retrieval",
+      "inputs": [
+        "representation"
+      ],
+      "parameters": {},
+      "rationale": "After correspondence evaluation has produced final-evaluation embeddings, rank the 500 evaluation candidates in both image-to-text and text-to-image directions. Exact paired-row identity is the supported relevance criterion. Recall at K measures the fraction whose paired target appears in the top K; MRR and rank summarize the position of that target. Compare with the tool's candidate-count-dependent random recall baseline, and report the registered Recall@1/5/10/20/50/100, MRR and rank metrics."
+    }
+  ],
+  "rejected_methods": [
+    {
+      "method": "selfsupervised",
+      "reason": "Independent reconstruction does not directly align paired modalities; a second model is not necessary for the initial correspondence question."
+    },
+    {
+      "method": "supervised",
+      "reason": "The available CUI annotations have unspecified provenance and are not needed to train on verified pairs."
+    },
+    {
+      "method": "Dimensionality reduction and unconditional generation",
+      "reason": "These do not directly measure matched-pair discrimination or cross-modal retrieval and would add diagnostics outside the objective."
+    }
+  ],
+  "limitations": [
+    "The supplied evaluation contracts do not expose negative-sampling controls, hard-negative evaluation, confidence intervals, or threshold-based discrimination metrics. The host must report the actual negative sampling scheme; AUC against sampled negatives alone cannot establish reliability against difficult plausible mismatches.",
+    "Exact paired-row retrieval can penalize relevant alternatives, including repeated or semantically equivalent captions. Exhaustive relevance judgments are unavailable, so retrieval measures recovery of the recorded pair rather than all clinically meaningful matches.",
+    "The evaluation tools are specified to read final eval only. They cannot be assumed to support validation retrieval for model selection; this proposal fixes one candidate before final evaluation.",
+    "Zero cross-split image-ID overlap does not establish independence across patients, studies, publications, near-duplicate images or related captions.",
+    "Image readability was sampled, and the cause of the flagged valid observation is unresolved. Execution must validate usable pairs and report exclusions and any shortfall in requested partition sizes.",
+    "ResNet18 weight availability is unknown. If unavailable, execution should stop or report partial success rather than assume semantic features were produced. Image resizing, color conversion and text processing may lose information; their actual settings must be reported.",
+    "The sampled subset and 500-candidate retrieval pool limit generalization and make retrieval scores dependent on candidate-set size. No clinical validity or biological interpretation follows from alignment or retrieval scores alone."
+  ]
+}

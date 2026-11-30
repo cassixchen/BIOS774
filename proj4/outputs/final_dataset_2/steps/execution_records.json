@@ -1,0 +1,52 @@
+[
+  {
+    "id": "prepare",
+    "tool": "prepare_rna_atac",
+    "status": "success"
+  },
+  {
+    "id": "rna",
+    "tool": "adapt_features",
+    "status": "success"
+  },
+  {
+    "id": "atac",
+    "tool": "adapt_features",
+    "status": "success"
+  },
+  {
+    "id": "integrated",
+    "tool": "adapt_features",
+    "status": "success"
+  },
+  {
+    "id": "rna_umap",
+    "tool": "umap",
+    "status": "success"
+  },
+  {
+    "id": "atac_umap",
+    "tool": "umap",
+    "status": "success"
+  },
+  {
+    "id": "integrated_umap",
+    "tool": "umap",
+    "status": "success"
+  },
+  {
+    "id": "rna_evaluation",
+    "tool": "evaluate_embeddings",
+    "status": "success"
+  },
+  {
+    "id": "atac_evaluation",
+    "tool": "evaluate_embeddings",
+    "status": "success"
+  },
+  {
+    "id": "integrated_evaluation",
+    "tool": "evaluate_embeddings",
+    "status": "success"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "path": "figures/plot_0_retrieval.png",
+    "source": "retrieval/downstream_quality_metrics.json",
+    "kind": "retrieval",
+    "caption": "Retrieval"
+  },
+  {
+    "path": "figures/plot_3_cosine.png",
+    "source": "correspondence/evaluation_metrics.json",
+    "kind": "cosine",
+    "caption": "Cosine"
+  },
+  {
+    "path": "figures/existing_0.png",
+    "source": "representation/modality_pca.png",
+    "kind": "existing",
+    "caption": "representation \u2014 modality pca"
+  }
+]

@@ -1,0 +1,723 @@
+{
+  "format": "image_text",
+  "source": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1",
+  "paired": true,
+  "modalities": [
+    {
+      "name": "image",
+      "type": "image",
+      "n_features": null,
+      "feature_dimension_status": "variable_before_encoding"
+    },
+    {
+      "name": "text",
+      "type": "text",
+      "n_features": null,
+      "feature_dimension_status": "variable_before_encoding"
+    }
+  ],
+  "splits": {
+    "train": {
+      "n_samples": 59958,
+      "caption_rows": 59958,
+      "missing_images": 0,
+      "invalid_or_duplicate_rows": 0,
+      "total_observations": 59958,
+      "matched_observations": 59958,
+      "usable_observations": 59958,
+      "unmatched_ids": 0
+    },
+    "valid": {
+      "n_samples": 9903,
+      "caption_rows": 9904,
+      "missing_images": 0,
+      "invalid_or_duplicate_rows": 1,
+      "total_observations": 9904,
+      "matched_observations": 9904,
+      "usable_observations": 9903,
+      "unmatched_ids": 0
+    }
+  },
+  "labels": true,
+  "batch_metadata": null,
+  "warnings": [
+    "valid: incomplete or duplicate pairs; preparation requires validation"
+  ],
+  "source_inspection": {
+    "dataset": "ROCOv2",
+    "source": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1",
+    "paired_by": "image ID and caption",
+    "inspection_sample_size_limit": 1000,
+    "train": {
+      "caption_rows": 59958,
+      "complete_pairs": 59958,
+      "unique_ids": 59958,
+      "sampled_caption_words": {
+        "median": 18.0,
+        "p10": 7.0,
+        "p90": 39.0,
+        "max": 184.0
+      },
+      "sampled_empty_captions": 0,
+      "sampled_unique_caption_fraction": 1.0
+    },
+    "valid": {
+      "caption_rows": 9904,
+      "complete_pairs": 9904,
+      "unique_ids": 9904,
+      "sampled_caption_words": {
+        "median": 18.0,
+        "p10": 7.0,
+        "p90": 42.0,
+        "max": 204.0
+      },
+      "sampled_empty_captions": 1,
+      "sampled_unique_caption_fraction": 1.0
+    },
+    "supported_preprocessing": {
+      "image_encoder": [
+        "resnet18",
+        "color-histogram"
+      ],
+      "text_vectorizer": [
+        "tfidf",
+        "hashing"
+      ],
+      "text_components": "configurable positive integer (SVD)",
+      "text_max_features": "configurable for TF-IDF",
+      "text_ngram_max": [
+        1,
+        2
+      ]
+    },
+    "decision_guidance": [
+      "Use ResNet18 for semantic image features when weights are cached or available; color-histogram is a low-cost nonsemantic baseline.",
+      "Use TF-IDF for interpretable train-fitted vocabulary; hashing for fixed-memory vocabulary-free features.",
+      "Choose SVD dimension and n-grams based on caption lengths, sample size and compute budget."
+    ]
+  },
+  "cross_split_id_overlap": 0,
+  "pairing_verified": true,
+  "n_samples": 69862,
+  "usable_observations": 69861,
+  "matched_observations": 69862,
+  "pipeline_format": "image_text",
+  "observed_modalities": [
+    {
+      "name": "image",
+      "type": "image",
+      "n_features": null
+    },
+    {
+      "name": "text",
+      "type": "text",
+      "n_features": null
+    }
+  ],
+  "discovery": {
+    "batch_checks": [],
+    "annotation_lookup_candidates": [
+      {
+        "annotation": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_concepts.csv",
+          "CUIs"
+        ],
+        "lookup": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/cui_mapping.csv",
+          "CUI"
+        ],
+        "matched": 1934,
+        "unmapped": 13
+      },
+      {
+        "annotation": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_concepts_manual.csv",
+          "CUIs"
+        ],
+        "lookup": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/cui_mapping.csv",
+          "CUI"
+        ],
+        "matched": 18,
+        "unmapped": 0
+      },
+      {
+        "annotation": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_concepts.csv",
+          "CUIs"
+        ],
+        "lookup": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/cui_mapping.csv",
+          "CUI"
+        ],
+        "matched": 1746,
+        "unmapped": 13
+      },
+      {
+        "annotation": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_concepts_manual.csv",
+          "CUIs"
+        ],
+        "lookup": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/cui_mapping.csv",
+          "CUI"
+        ],
+        "matched": 18,
+        "unmapped": 0
+      }
+    ],
+    "file_count": 69869,
+    "total_bytes": 6319699266,
+    "tables": [
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/cui_mapping.csv",
+        "rows": 1934,
+        "columns": [
+          {
+            "name": "CUI",
+            "role": "identifier",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 1934,
+            "duplicates": 0
+          },
+          {
+            "name": "Canonical name",
+            "role": "categorical",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 1934,
+            "top_values": {
+              "Foramen Ovale, Patent": 1,
+              "Bile Ducts, Extrahepatic": 1,
+              "Intracranial Meningioma": 1,
+              "Aplasia, NOS": 1,
+              "Infectious Lung Disorder": 1,
+              "Right superior vena cava": 1,
+              "Structure of cisterna magna": 1,
+              "Biliary Stent Devices": 1,
+              "Abdominal aorta structure": 1,
+              "Malignant neoplasm of thyroid": 1,
+              "Bilateral lungs": 1,
+              "Myocardial Infarction": 1,
+              "Left upper extremity": 1,
+              "Pericardial fat": 1,
+              "Panniculitis": 1,
+              "Pulmonary congestion": 1,
+              "Oropharyngeal": 1,
+              "Calcinosis": 1,
+              "Maxilla": 1,
+              "Structure of posterior tibial artery": 1
+            }
+          }
+        ],
+        "structure": "structured"
+      },
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_captions.csv",
+        "rows": 59958,
+        "columns": [
+          {
+            "name": "ID",
+            "role": "identifier",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 59958,
+            "duplicates": 0
+          },
+          {
+            "name": "Caption",
+            "role": "text",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 59640,
+            "word_count": {
+              "min": 1.0,
+              "median": 17.0,
+              "max": 410.0
+            },
+            "blank": 0
+          }
+        ],
+        "structure": "structured"
+      },
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_concepts.csv",
+        "rows": 59958,
+        "columns": [
+          {
+            "name": "ID",
+            "role": "identifier",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 59958,
+            "duplicates": 0
+          },
+          {
+            "name": "CUIs",
+            "role": "annotation",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 32759,
+            "label_cardinality": 1947,
+            "labels_per_sample": {
+              "min": 1.0,
+              "median": 3.0,
+              "max": 21.0
+            },
+            "top_labels": {
+              "C0040405": 20495,
+              "C1306645": 16604,
+              "C0024485": 9796,
+              "C0041618": 8306,
+              "C0817096": 7508,
+              "C1999039": 7111,
+              "C0002978": 3958,
+              "C1996865": 3393,
+              "C0037303": 3326,
+              "C0000726": 3176,
+              "C0030797": 2676,
+              "C0023216": 2336,
+              "C0205129": 2177,
+              "C0027651": 1392,
+              "C0037949": 1288,
+              "C0444611": 1264,
+              "C0205207": 1152,
+              "C1140618": 1119,
+              "C0023884": 986,
+              "C0018787": 906,
+              "C1266909": 821,
+              "C0012359": 805,
+              "C0225897": 786,
+              "C0034052": 760,
+              "C0225317": 758,
+              "C0006104": 756,
+              "C0032227": 746,
+              "C0028259": 738,
+              "C0003483": 711,
+              "C0006663": 704
+            }
+          }
+        ],
+        "structure": "structured"
+      },
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_concepts_manual.csv",
+        "rows": 59958,
+        "columns": [
+          {
+            "name": "ID",
+            "role": "identifier",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 59958,
+            "duplicates": 0
+          },
+          {
+            "name": "CUIs",
+            "role": "annotation",
+            "dtype": "object",
+            "missing": 493,
+            "unique": 44,
+            "label_cardinality": 18,
+            "labels_per_sample": {
+              "min": 1.0,
+              "median": 1.0,
+              "max": 3.0
+            },
+            "top_labels": {
+              "C0040405": 20459,
+              "C1306645": 16603,
+              "C0024485": 9790,
+              "C0041618": 8305,
+              "C1999039": 7111,
+              "C0817096": 5463,
+              "C0002978": 3958,
+              "C1996865": 3393,
+              "C0037303": 3216,
+              "C0023216": 2293,
+              "C0205129": 1868,
+              "C0000726": 1747,
+              "C0030797": 1257,
+              "C1140618": 1119,
+              "C0037949": 1073,
+              "C0032743": 350,
+              "C0006141": 56,
+              "C0205106": 29
+            }
+          }
+        ],
+        "structure": "structured"
+      },
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_captions.csv",
+        "rows": 9904,
+        "columns": [
+          {
+            "name": "ID",
+            "role": "identifier",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 9904,
+            "duplicates": 0
+          },
+          {
+            "name": "Caption",
+            "role": "text",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 9893,
+            "word_count": {
+              "min": 0.0,
+              "median": 17.0,
+              "max": 633.0
+            },
+            "blank": 1
+          }
+        ],
+        "structure": "structured"
+      },
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_concepts.csv",
+        "rows": 9904,
+        "columns": [
+          {
+            "name": "ID",
+            "role": "identifier",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 9904,
+            "duplicates": 0
+          },
+          {
+            "name": "CUIs",
+            "role": "annotation",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 6623,
+            "label_cardinality": 1759,
+            "labels_per_sample": {
+              "min": 1.0,
+              "median": 3.0,
+              "max": 28.0
+            },
+            "top_labels": {
+              "C0040405": 3682,
+              "C1306645": 2670,
+              "C0041618": 1528,
+              "C0024485": 1449,
+              "C0817096": 1380,
+              "C1999039": 1241,
+              "C0000726": 542,
+              "C0030797": 465,
+              "C1996865": 445,
+              "C0023216": 437,
+              "C0002978": 421,
+              "C0037303": 395,
+              "C0205129": 340,
+              "C0444611": 260,
+              "C1140618": 184,
+              "C0037949": 184,
+              "C0018787": 172,
+              "C0027651": 163,
+              "C0028259": 155,
+              "C0032227": 152,
+              "C0006104": 152,
+              "C0013604": 151,
+              "C0205207": 141,
+              "C0012359": 138,
+              "C1266909": 137,
+              "C0225897": 133,
+              "C0023884": 133,
+              "C1947917": 125,
+              "C0225317": 120,
+              "C0018827": 118
+            }
+          }
+        ],
+        "structure": "structured"
+      },
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_concepts_manual.csv",
+        "rows": 9904,
+        "columns": [
+          {
+            "name": "ID",
+            "role": "identifier",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 9904,
+            "duplicates": 0
+          },
+          {
+            "name": "CUIs",
+            "role": "annotation",
+            "dtype": "object",
+            "missing": 130,
+            "unique": 39,
+            "label_cardinality": 18,
+            "labels_per_sample": {
+              "min": 1.0,
+              "median": 1.0,
+              "max": 3.0
+            },
+            "top_labels": {
+              "C0040405": 3673,
+              "C1306645": 2670,
+              "C0041618": 1528,
+              "C0024485": 1444,
+              "C1999039": 1241,
+              "C0817096": 948,
+              "C1996865": 445,
+              "C0023216": 428,
+              "C0002978": 421,
+              "C0037303": 379,
+              "C0000726": 280,
+              "C0205129": 278,
+              "C1140618": 184,
+              "C0037949": 147,
+              "C0030797": 141,
+              "C0032743": 38,
+              "C0006141": 23,
+              "C0205106": 13
+            }
+          }
+        ],
+        "structure": "structured"
+      }
+    ],
+    "images": [
+      {
+        "directory": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train/train",
+        "count": 59958,
+        "sampled": 1000,
+        "corrupt_sampled": 0,
+        "width": {
+          "min": 140.0,
+          "median": 649.5,
+          "max": 3799.0
+        },
+        "height": {
+          "min": 161.0,
+          "median": 554.0,
+          "max": 5842.0
+        },
+        "modes": {
+          "RGB": 622,
+          "L": 378
+        }
+      },
+      {
+        "directory": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid/valid",
+        "count": 9904,
+        "sampled": 1000,
+        "corrupt_sampled": 0,
+        "width": {
+          "min": 308.0,
+          "median": 738.0,
+          "max": 1592.0
+        },
+        "height": {
+          "min": 216.0,
+          "median": 583.0,
+          "max": 2480.0
+        },
+        "modes": {
+          "RGB": 674,
+          "L": 326
+        }
+      }
+    ],
+    "arrays": [],
+    "relationships": [
+      {
+        "left": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_captions.csv",
+          "ID"
+        ],
+        "right": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_concepts.csv",
+          "ID"
+        ],
+        "shared": 59958,
+        "left_only": 0,
+        "right_only": 0
+      },
+      {
+        "left": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_captions.csv",
+          "ID"
+        ],
+        "right": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_concepts_manual.csv",
+          "ID"
+        ],
+        "shared": 59958,
+        "left_only": 0,
+        "right_only": 0
+      },
+      {
+        "left": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_captions.csv",
+          "ID"
+        ],
+        "right": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train/train",
+          "image_stem"
+        ],
+        "shared": 59958,
+        "left_only": 0,
+        "right_only": 0
+      },
+      {
+        "left": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_concepts.csv",
+          "ID"
+        ],
+        "right": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_concepts_manual.csv",
+          "ID"
+        ],
+        "shared": 59958,
+        "left_only": 0,
+        "right_only": 0
+      },
+      {
+        "left": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_concepts.csv",
+          "ID"
+        ],
+        "right": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train/train",
+          "image_stem"
+        ],
+        "shared": 59958,
+        "left_only": 0,
+        "right_only": 0
+      },
+      {
+        "left": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_concepts_manual.csv",
+          "ID"
+        ],
+        "right": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train/train",
+          "image_stem"
+        ],
+        "shared": 59958,
+        "left_only": 0,
+        "right_only": 0
+      },
+      {
+        "left": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_captions.csv",
+          "ID"
+        ],
+        "right": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_concepts.csv",
+          "ID"
+        ],
+        "shared": 9904,
+        "left_only": 0,
+        "right_only": 0
+      },
+      {
+        "left": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_captions.csv",
+          "ID"
+        ],
+        "right": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_concepts_manual.csv",
+          "ID"
+        ],
+        "shared": 9904,
+        "left_only": 0,
+        "right_only": 0
+      },
+      {
+        "left": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_captions.csv",
+          "ID"
+        ],
+        "right": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid/valid",
+          "image_stem"
+        ],
+        "shared": 9904,
+        "left_only": 0,
+        "right_only": 0
+      },
+      {
+        "left": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_concepts.csv",
+          "ID"
+        ],
+        "right": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_concepts_manual.csv",
+          "ID"
+        ],
+        "shared": 9904,
+        "left_only": 0,
+        "right_only": 0
+      },
+      {
+        "left": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_concepts.csv",
+          "ID"
+        ],
+        "right": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid/valid",
+          "image_stem"
+        ],
+        "shared": 9904,
+        "left_only": 0,
+        "right_only": 0
+      },
+      {
+        "left": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_concepts_manual.csv",
+          "ID"
+        ],
+        "right": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid/valid",
+          "image_stem"
+        ],
+        "shared": 9904,
+        "left_only": 0,
+        "right_only": 0
+      }
+    ],
+    "label_candidates": [
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_concepts.csv",
+        "column": "CUIs",
+        "provenance": "unspecified"
+      },
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/train_concepts_manual.csv",
+        "column": "CUIs",
+        "provenance": "unspecified"
+      },
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_concepts.csv",
+        "column": "CUIs",
+        "provenance": "unspecified"
+      },
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_1/valid_concepts_manual.csv",
+        "column": "CUIs",
+        "provenance": "unspecified"
+      }
+    ],
+    "batch_candidates": [],
+    "unsupported_count": 0,
+    "unsupported_examples": [],
+    "errors": []
+  },
+  "batch_assessment": {
+    "status": "insufficient_information",
+    "reason": "Technical batch effects cannot be established without verified batch groups."
+  },
+  "multimodality": true,
+  "structure": "mixed"
+}

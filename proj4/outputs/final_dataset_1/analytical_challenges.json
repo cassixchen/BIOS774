@@ -1,0 +1,48 @@
+{
+  "challenges": [
+    {
+      "name": "Pair quality and usable observations",
+      "evidence": "splits.valid reports 9904 caption_rows, 9904 matched_observations, 1 invalid_or_duplicate_rows, and 9903 usable_observations; discovery.tables for valid_captions.csv reports Caption.blank=1. source_inspection.valid reports 9904 complete_pairs and 9904 unique_ids.",
+      "severity": "medium",
+      "implication": "Pair preparation must reconcile the flagged observation and preserve image-caption alignment before evaluation; ID matching alone does not establish that every caption is usable."
+    },
+    {
+      "name": "Independent evaluation and possible leakage",
+      "evidence": "splits lists train with 59958 usable observations and valid with 9903, with no test split reported; cross_split_id_overlap=0.",
+      "severity": "high",
+      "implication": "If validation data guide model or threshold selection, independent test data are needed for the final unseen-data assessment. Zero ID overlap does not rule out related patients, studies, images, or captions across splits."
+    },
+    {
+      "name": "Constructing meaningful unmatched pairs and retrieval judgments",
+      "evidence": "paired=true and source_inspection.paired_by=\"image ID and caption\"; discovery.tables reports 59640 unique train captions among 59958 rows and 9893 unique valid captions among 9904 rows.",
+      "severity": "high",
+      "implication": "Unmatched pairs must be constructed and their sampling scheme reported. Different IDs or repeated captions can still represent plausible matches, so strict single-ID retrieval scoring may penalize valid alternatives and easy negatives may overstate discrimination."
+    },
+    {
+      "name": "Representation of heterogeneous image and text inputs",
+      "evidence": "observed_modalities identifies image and text, both with n_features=null; modalities reports feature_dimension_status=\"variable_before_encoding\". discovery.images samples include RGB and L modes and train widths from 140 to 3799 pixels. discovery.tables reports caption word-count maxima of 410 in train and 633 in valid.",
+      "severity": "medium",
+      "implication": "Image and text representations must handle differing input sizes, color modes, and caption lengths while retaining information relevant to correspondence; truncation and image resizing can affect performance."
+    },
+    {
+      "name": "Computational scale",
+      "evidence": "profile.usable_observations=69861, discovery.total_bytes=6319699266, and discovery.file_count=69869.",
+      "severity": "medium",
+      "implication": "Feature extraction and retrieval comparisons require resource-aware processing; sparse text representations, bounded dense subsets, or minibatches can limit memory use."
+    }
+  ],
+  "constraints": [
+    "Preserve image-caption alignment and fit learned preprocessing only on the appropriate training partition.",
+    "Use independent test data for final evaluation if validation data are used for model or threshold selection; held-out outcomes must not guide selection.",
+    "Assess both matched-versus-unmatched discrimination and cross-modal retrieval, with the negative sampling and retrieval candidate sets clearly defined."
+  ],
+  "uncertainties": [
+    "The cause of the one invalid or duplicate valid row is not specified, and its relationship to the blank caption is not established.",
+    "Image corruption and image dimensions were assessed on 1000 sampled images per split; zero sampled corrupt images does not establish that all images are readable.",
+    "source_inspection.sampled_unique_caption_fraction=1.0 applies to sampled captions; the table-level unique counts show repeated captions in both splits.",
+    "Patient, study, publication, and near-duplicate overlap across splits are not reported, so independence beyond image IDs is unknown.",
+    "The inspection does not establish whether different-ID images or captions are semantically interchangeable, or provide exhaustive relevance judgments for retrieval.",
+    "batch_assessment.status=\"insufficient_information\", batch_metadata=null, and discovery.batch_checks=[] leave technical batch effects unresolved.",
+    "The provenance and suitability of the CUI annotations for any auxiliary analysis are unclear; discovery.label_candidates reports provenance=\"unspecified\", and annotation_lookup_candidates reports 13 unmapped concepts in each of the train and valid concept lookups."
+  ]
+}

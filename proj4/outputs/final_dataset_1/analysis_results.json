@@ -1,0 +1,384 @@
+{
+  "evidence": {
+    "retrieval/downstream_quality_metrics.json": {
+      "data": {
+        "n_paired_samples": 500,
+        "interpretation": "Exact paired-row matching; similar nonmatching samples count as incorrect",
+        "mod1_to_mod2": {
+          "recall_at_1": 0.048,
+          "recall_at_5": 0.208,
+          "recall_at_10": 0.322,
+          "recall_at_20": 0.462,
+          "recall_at_50": 0.674,
+          "recall_at_100": 0.816,
+          "median_rank": 24.0,
+          "mean_rank": 59.632,
+          "mean_reciprocal_rank": 0.1350927385775103
+        },
+        "mod2_to_mod1": {
+          "recall_at_1": 0.058,
+          "recall_at_5": 0.204,
+          "recall_at_10": 0.304,
+          "recall_at_20": 0.444,
+          "recall_at_50": 0.674,
+          "recall_at_100": 0.82,
+          "median_rank": 26.0,
+          "mean_rank": 59.75,
+          "mean_reciprocal_rank": 0.1396872675882373
+        },
+        "mean_bidirectional": {
+          "recall_at_1": 0.053000000000000005,
+          "recall_at_5": 0.206,
+          "recall_at_10": 0.313,
+          "recall_at_20": 0.453,
+          "recall_at_50": 0.674,
+          "recall_at_100": 0.818,
+          "mean_reciprocal_rank": 0.1373900030828738,
+          "median_rank": 25.0
+        },
+        "random_recall_baseline": {
+          "recall_at_1": 0.002,
+          "recall_at_5": 0.01,
+          "recall_at_10": 0.02,
+          "recall_at_20": 0.04,
+          "recall_at_50": 0.1,
+          "recall_at_100": 0.2
+        },
+        "source": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/outputs/final_dataset_1/steps/representation/eval_embeddings.csv"
+      },
+      "duplicates": [
+        "representation/downstream_quality_metrics.json"
+      ]
+    },
+    "retrieval/embedding_quality_metrics.json": {
+      "data": {
+        "n_paired_samples": 500,
+        "positive_cosine_mean": 0.2879881868735681,
+        "positive_cosine_std": 0.16995013630814151,
+        "negative_cosine_mean": 0.0009040774299376691,
+        "negative_cosine_std": 0.16342831155251664,
+        "positive_negative_cosine_gap": 0.28708410944363044,
+        "positive_vs_negative_pairwise_auc_estimate": 0.88572,
+        "alignment_mean_squared_distance": 1.4240236262528636,
+        "uniformity_mod1": -3.766677818894467,
+        "uniformity_mod2": -3.6814070644704917,
+        "effective_rank_mod1": 45.647480943426146,
+        "effective_rank_mod2": 42.625690752544884,
+        "embedding_dimension": 64,
+        "uniformity_and_auc_sampled_pairs": 100000,
+        "random_seed": 42,
+        "interpretation": "Cosine scores and alignment are cross-modal; uniformity and effective rank are within-modality. Low alignment, lower uniformity, and higher effective rank can be favorable but are not standalone proof of semantic quality."
+      },
+      "duplicates": [
+        "correspondence/embedding_quality_metrics.json",
+        "representation/embedding_quality_metrics.json"
+      ]
+    },
+    "retrieval/evaluation_metrics.json": {
+      "data": {
+        "embedding_quality_metrics_file": "embedding_quality_metrics.json",
+        "positive_cosine_mean": 0.2879881868735681,
+        "negative_cosine_mean": 0.0009040774299376691,
+        "positive_negative_cosine_gap": 0.28708410944363044,
+        "positive_vs_negative_pairwise_auc_estimate": 0.88572,
+        "alignment_mean_squared_distance": 1.4240236262528636,
+        "uniformity_mod1": -3.766677818894467,
+        "uniformity_mod2": -3.6814070644704917,
+        "effective_rank_mod1": 45.647480943426146,
+        "effective_rank_mod2": 42.625690752544884,
+        "mod1_to_mod2_recall_at_1": 0.048,
+        "mod2_to_mod1_recall_at_1": 0.058,
+        "random_recall_at_1": 0.002,
+        "mod1_to_mod2_recall_at_5": 0.208,
+        "mod2_to_mod1_recall_at_5": 0.204,
+        "random_recall_at_5": 0.01,
+        "mod1_to_mod2_recall_at_10": 0.322,
+        "mod2_to_mod1_recall_at_10": 0.304,
+        "random_recall_at_10": 0.02,
+        "mod1_to_mod2_recall_at_20": 0.462,
+        "mod2_to_mod1_recall_at_20": 0.444,
+        "random_recall_at_20": 0.04,
+        "mod1_to_mod2_recall_at_50": 0.674,
+        "mod2_to_mod1_recall_at_50": 0.674,
+        "random_recall_at_50": 0.1,
+        "mod1_to_mod2_recall_at_100": 0.816,
+        "mod2_to_mod1_recall_at_100": 0.82,
+        "random_recall_at_100": 0.2,
+        "cross_modal_recall_at_1": 0.048,
+        "mean_bidirectional_recall_at_1": 0.053000000000000005,
+        "mean_bidirectional_recall_at_5": 0.206,
+        "mean_bidirectional_recall_at_10": 0.313,
+        "mean_bidirectional_recall_at_20": 0.453,
+        "mean_bidirectional_recall_at_50": 0.674,
+        "mean_bidirectional_recall_at_100": 0.818,
+        "mean_bidirectional_mrr": 0.1373900030828738,
+        "mean_bidirectional_median_rank": 25.0,
+        "downstream_quality_metrics_file": "downstream_quality_metrics.json"
+      },
+      "duplicates": [
+        "representation/evaluation_metrics.json"
+      ]
+    },
+    "correspondence/evaluation_metrics.json": {
+      "data": {
+        "embedding_quality_metrics_file": "embedding_quality_metrics.json",
+        "positive_cosine_mean": 0.2879881868735681,
+        "negative_cosine_mean": 0.0009040774299376691,
+        "positive_negative_cosine_gap": 0.28708410944363044,
+        "positive_vs_negative_pairwise_auc_estimate": 0.88572,
+        "alignment_mean_squared_distance": 1.4240236262528636,
+        "uniformity_mod1": -3.766677818894467,
+        "uniformity_mod2": -3.6814070644704917,
+        "effective_rank_mod1": 45.647480943426146,
+        "effective_rank_mod2": 42.625690752544884
+      },
+      "duplicates": []
+    },
+    "representation/training_config.json": {
+      "data": {
+        "method": "contrastive",
+        "objective_description": "symmetric InfoNCE on paired modality embeddings",
+        "encoder1": "linear",
+        "encoder2": "linear",
+        "epochs": 20,
+        "batch_size": 128,
+        "latent_dim": 64,
+        "seed": 42,
+        "device": "mps",
+        "dimensions": [
+          512,
+          128
+        ],
+        "classes": 0
+      },
+      "duplicates": []
+    },
+    "representation/training_history.csv": {
+      "data": [
+        {
+          "epoch": "1",
+          "loss": "4.55491928011179"
+        },
+        {
+          "epoch": "2",
+          "loss": "3.405401721596718"
+        },
+        {
+          "epoch": "3",
+          "loss": "2.9928870424628258"
+        },
+        {
+          "epoch": "4",
+          "loss": "2.6883726343512535"
+        },
+        {
+          "epoch": "5",
+          "loss": "2.4683953300118446"
+        },
+        {
+          "epoch": "6",
+          "loss": "2.3005530908703804"
+        },
+        {
+          "epoch": "7",
+          "loss": "2.1459981203079224"
+        },
+        {
+          "epoch": "8",
+          "loss": "2.0375817343592644"
+        },
+        {
+          "epoch": "9",
+          "loss": "1.941180981695652"
+        },
+        {
+          "epoch": "10",
+          "loss": "1.8635619841516018"
+        },
+        {
+          "epoch": "11",
+          "loss": "1.7990313656628132"
+        },
+        {
+          "epoch": "12",
+          "loss": "1.7500511929392815"
+        },
+        {
+          "epoch": "13",
+          "loss": "1.6980970241129398"
+        },
+        {
+          "epoch": "14",
+          "loss": "1.6582824252545834"
+        },
+        {
+          "epoch": "15",
+          "loss": "1.6281659044325352"
+        },
+        {
+          "epoch": "16",
+          "loss": "1.587051197886467"
+        },
+        {
+          "epoch": "17",
+          "loss": "1.5618842877447605"
+        },
+        {
+          "epoch": "18",
+          "loss": "1.5274237897247076"
+        },
+        {
+          "epoch": "19",
+          "loss": "1.5084926337003708"
+        },
+        {
+          "epoch": "20",
+          "loss": "1.4882836285978556"
+        }
+      ],
+      "duplicates": []
+    },
+    "prepare/dataset_metadata.json": {
+      "data": {
+        "dataset": "ROCOv2",
+        "train_rows": 4000,
+        "validation_rows": 500,
+        "eval_rows": 500,
+        "image_features": 512,
+        "text_features": 128,
+        "image_encoder": "resnet18",
+        "text_vectorizer": "tfidf",
+        "text_ngram_max": 2,
+        "text_max_features": 12000,
+        "feature_extraction_device": "mps",
+        "seed": 42,
+        "evaluation_split": "official validation subset (held-out test)",
+        "text_fitting": "training split only; validation and test transformed without fitting",
+        "validation_isolation": "separate train-only fitted validation.csv",
+        "limitations": [
+          "Not end-to-end CLIP training",
+          "ImageNet ResNet18 is not radiology-specific",
+          "Color histogram is a nonsemantic image baseline"
+        ]
+      },
+      "duplicates": []
+    },
+    "artifact_audit.json": {
+      "data": {
+        "partitions": {
+          "prepare/train.csv": {
+            "rows": 4000,
+            "missing_ids": 0,
+            "duplicate_ids": 0
+          },
+          "prepare/validation.csv": {
+            "rows": 500,
+            "missing_ids": 0,
+            "duplicate_ids": 0
+          },
+          "prepare/eval.csv": {
+            "rows": 500,
+            "missing_ids": 0,
+            "duplicate_ids": 0
+          }
+        },
+        "alignment": {
+          "prepare": {
+            "partition_overlaps": {
+              "train_validation": 0,
+              "train_eval": 0,
+              "validation_eval": 0
+            }
+          }
+        },
+        "arrays": {},
+        "modality_names": {
+          "mod1": "Image",
+          "mod2": "Text"
+        },
+        "limitations": "Only saved artifacts are audited; finite arrays do not establish numerical accuracy or explain runtime warnings. Missing checks are not evidence of validity."
+      },
+      "duplicates": []
+    },
+    "visual_interpretation.json": {
+      "data": [
+        {
+          "figure": "figures/plot_0_retrieval.png",
+          "status": "interpreted",
+          "observations": [
+            "The plot shows recall against K for image-to-text retrieval, text-to-image retrieval, and a random recall baseline.",
+            "Recall increases with K in both retrieval directions. The two retrieval curves are close throughout and remain above the displayed random baseline."
+          ],
+          "limitations": [
+            "The plot does not show uncertainty intervals or the distribution of ranks.",
+            "Recall reflects recovery of the recorded paired target; the figure does not establish whether other retrieved items are relevant.",
+            "The displayed performance depends on the candidate pool and does not by itself establish clinical usefulness or generalization."
+          ]
+        },
+        {
+          "figure": "figures/plot_3_cosine.png",
+          "status": "interpreted",
+          "observations": [
+            "The bar chart compares mean cosine similarity for matched and unmatched image-text pairs.",
+            "The matched mean is visibly higher than the unmatched mean, which is near zero.",
+            "This mean difference is consistent with the retrieval curves being above the random baseline in the preceding figure."
+          ],
+          "limitations": [
+            "The chart shows means without distributions, uncertainty intervals, or a discrimination threshold; it does not reveal how much individual matched and unmatched scores overlap.",
+            "The figure does not specify how unmatched pairs were sampled, so performance on difficult mismatches cannot be assessed."
+          ]
+        },
+        {
+          "figure": "figures/existing_0.png",
+          "status": "interpreted",
+          "observations": [
+            "The scatter plot shows image and text evaluation embeddings projected onto shared principal components PC1 and PC2.",
+            "The two modalities overlap substantially in the central region, with both extending into surrounding areas.",
+            "Several points lie far from the central concentration, including text points toward the left and lower edges."
+          ],
+          "limitations": [
+            "A two-dimensional projection can conceal structure present in the full embedding space.",
+            "The points are not linked by pair, so the plot does not show whether individual matched image-text pairs are close.",
+            "Visual overlap alone does not quantitatively validate correspondence or retrieval performance."
+          ]
+        }
+      ],
+      "duplicates": []
+    }
+  },
+  "figures": [
+    "representation/modality_pca.png"
+  ],
+  "warnings": [
+    {
+      "step": "prepare",
+      "messages": [
+        "/Users/cassixchen/Desktop/unc/BIOS774/proj4/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:547: RuntimeWarning: divide by zero encountered in matmul",
+        "/Users/cassixchen/Desktop/unc/BIOS774/proj4/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:547: RuntimeWarning: overflow encountered in matmul",
+        "/Users/cassixchen/Desktop/unc/BIOS774/proj4/.venv/lib/python3.9/site-packages/sklearn/utils/extmath.py:547: RuntimeWarning: invalid value encountered in matmul"
+      ]
+    }
+  ],
+  "execution_records": [
+    {
+      "id": "prepare",
+      "tool": "prepare_image_text",
+      "status": "success"
+    },
+    {
+      "id": "representation",
+      "tool": "representation",
+      "status": "success"
+    },
+    {
+      "id": "correspondence",
+      "tool": "evaluate_representation",
+      "status": "success"
+    },
+    {
+      "id": "retrieval",
+      "tool": "evaluate_retrieval",
+      "status": "success"
+    }
+  ]
+}

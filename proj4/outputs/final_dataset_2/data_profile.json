@@ -1,0 +1,400 @@
+{
+  "format": "rna_atac",
+  "source": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_2",
+  "paired": true,
+  "modalities": [
+    {
+      "name": "RNA",
+      "type": "sparse_counts",
+      "n_features": 36601
+    },
+    {
+      "name": "ATAC",
+      "type": "sparse_counts",
+      "n_features": 111743
+    }
+  ],
+  "splits": {},
+  "labels": true,
+  "batch_metadata": null,
+  "warnings": [
+    "Keep raw count matrices sparse"
+  ],
+  "source_inspection": {
+    "dataset": "10x Multiome PBMC",
+    "source": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_2/filtered_feature_bc_matrix.h5",
+    "cells": 10970,
+    "features": {
+      "Gene Expression": 36601,
+      "Peaks": 111743
+    },
+    "sparse_nonzeros": 113471052,
+    "paired_by": "shared cell barcodes",
+    "has_cell_type_labels": false,
+    "sampled_cells": 1000,
+    "rna_library_size": {
+      "median": 2544.0,
+      "p10": 997.9,
+      "p90": 5186.3,
+      "max": 24777.0
+    },
+    "rna_detected_genes": {
+      "median": 1374.0,
+      "p10": 644.0,
+      "p90": 2317.2,
+      "max": 6689.0
+    },
+    "atac_total_counts": {
+      "median": 22536.0,
+      "p10": 7166.500000000001,
+      "p90": 40337.60000000001,
+      "max": 208132.0
+    },
+    "atac_detected_peaks": {
+      "median": 8722.5,
+      "p10": 3216.7,
+      "p90": 13943.300000000001,
+      "max": 47927.0
+    },
+    "supported_preprocessing": {
+      "rna_normalization": [
+        "library-log1p",
+        "log1p"
+      ],
+      "rna_feature_selection": [
+        "variance",
+        "detection"
+      ],
+      "atac_transform": [
+        "tfidf",
+        "binary-tfidf"
+      ],
+      "atac_feature_selection": [
+        "frequency",
+        "variance"
+      ],
+      "rna_features": "configurable",
+      "atac_features": "configurable",
+      "rna_components": "configurable SVD dimension",
+      "atac_components": "configurable SVD dimension"
+    },
+    "decision_guidance": [
+      "Prefer library-size normalization if RNA sequencing depth varies substantially.",
+      "Binary ATAC TF-IDF discards count magnitudes; useful for accessibility presence.",
+      "Fit feature selection, IDF and SVD on training cells only; do not invent cell-type labels.",
+      "Never densify the full feature-by-cell matrix."
+    ]
+  },
+  "n_samples": 10970,
+  "pairing_verified": true,
+  "stored_entry_fraction": 0.0697282022701085,
+  "dense_float32_bytes": 6509334720,
+  "count_quality": {
+    "nonfinite": 0,
+    "negative": 0,
+    "explicit_zeros": 0,
+    "empty_observations": 0
+  },
+  "pipeline_format": "rna_atac",
+  "observed_modalities": [
+    {
+      "name": "ATAC",
+      "type": "sparse_counts",
+      "n_features": 111743,
+      "source": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_2/filtered_feature_bc_matrix.h5"
+    },
+    {
+      "name": "RNA",
+      "type": "sparse_counts",
+      "n_features": 36601,
+      "source": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_2/filtered_feature_bc_matrix.h5"
+    }
+  ],
+  "discovery": {
+    "batch_checks": [],
+    "annotation_lookup_candidates": [],
+    "file_count": 3,
+    "total_bytes": 167280843,
+    "tables": [
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_2/cell_annotations.csv",
+        "rows": 10970,
+        "columns": [
+          {
+            "name": "barcode",
+            "role": "identifier",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 10970,
+            "duplicates": 0
+          },
+          {
+            "name": "predicted_cell_type",
+            "role": "annotation",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 61,
+            "label_cardinality": 61,
+            "labels_per_sample": {
+              "min": 1.0,
+              "median": 1.0,
+              "max": 1.0
+            },
+            "top_labels": {
+              "Tcm/Naive helper T cells": 3464,
+              "Classical monocytes": 2569,
+              "Tem/Trm cytotoxic T cells": 858,
+              "Tem/Effector helper T cells": 771,
+              "Tcm/Naive cytotoxic T cells": 596,
+              "Memory B cells": 476,
+              "CD16+ NK cells": 423,
+              "Non-classical monocytes": 327,
+              "Regulatory T cells": 228,
+              "Naive B cells": 182,
+              "Tem/Temra cytotoxic T cells": 167,
+              "MAIT cells": 167,
+              "DC2": 112,
+              "CD16- NK cells": 105,
+              "Plasma cells": 72,
+              "pDC": 51,
+              "NK cells": 48,
+              "Age-associated B cells": 40,
+              "CRTAM+ gamma-delta T cells": 40,
+              "Myelocytes": 38,
+              "Follicular helper T cells": 27,
+              "Type 17 helper T cells": 23,
+              "Alveolar macrophages": 20,
+              "Treg(diff)": 13,
+              "Double-positive thymocytes": 13,
+              "ILC3": 11,
+              "Macrophages": 10,
+              "Trm cytotoxic T cells": 10,
+              "DC1": 10,
+              "Type 1 helper T cells": 9
+            }
+          },
+          {
+            "name": "confidence",
+            "role": "annotation_confidence",
+            "dtype": "float64",
+            "missing": 0,
+            "unique": 10970,
+            "distribution": {
+              "min": 0.0011586530189685,
+              "median": 0.9783550738968236,
+              "max": 0.9999999999708158
+            },
+            "zero_fraction": 0.0
+          },
+          {
+            "name": "predicted_cell_type_broad",
+            "role": "annotation",
+            "dtype": "object",
+            "missing": 0,
+            "unique": 18,
+            "label_cardinality": 18,
+            "labels_per_sample": {
+              "min": 1.0,
+              "median": 1.0,
+              "max": 1.0
+            },
+            "top_labels": {
+              "T cells": 6587,
+              "Monocytes": 2794,
+              "B cells": 642,
+              "ILC": 543,
+              "DC": 157,
+              "Plasma cells": 96,
+              "pDC": 50,
+              "Macrophages": 47,
+              "Myelocytes": 31,
+              "Double-positive thymocytes": 7,
+              "Megakaryocyte precursor": 6,
+              "Erythroid": 3,
+              "HSC/MPP": 2,
+              "ETP": 1,
+              "Mono-mac": 1,
+              "Megakaryocytes/platelets": 1,
+              "Endothelial cells": 1,
+              "Mast cells": 1
+            }
+          },
+          {
+            "name": "confidence_broad",
+            "role": "annotation_confidence",
+            "dtype": "float64",
+            "missing": 0,
+            "unique": 10970,
+            "distribution": {
+              "min": 0.0061811813073173,
+              "median": 0.9999860639860083,
+              "max": 0.99999999999999
+            },
+            "zero_fraction": 0.0
+          }
+        ],
+        "structure": "structured"
+      }
+    ],
+    "images": [],
+    "arrays": [
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_2/filtered_feature_bc_matrix.h5",
+        "datasets": [
+          {
+            "name": "matrix/barcodes",
+            "shape": [
+              10970
+            ],
+            "dtype": "|S18"
+          },
+          {
+            "name": "matrix/data",
+            "shape": [
+              113471052
+            ],
+            "dtype": "int32"
+          },
+          {
+            "name": "matrix/features/_all_tag_keys",
+            "shape": [
+              2
+            ],
+            "dtype": "|S8"
+          },
+          {
+            "name": "matrix/features/feature_type",
+            "shape": [
+              148344
+            ],
+            "dtype": "|S15"
+          },
+          {
+            "name": "matrix/features/genome",
+            "shape": [
+              148344
+            ],
+            "dtype": "|S6"
+          },
+          {
+            "name": "matrix/features/id",
+            "shape": [
+              148344
+            ],
+            "dtype": "|S26"
+          },
+          {
+            "name": "matrix/features/interval",
+            "shape": [
+              148344
+            ],
+            "dtype": "|S26"
+          },
+          {
+            "name": "matrix/features/name",
+            "shape": [
+              148344
+            ],
+            "dtype": "|S26"
+          },
+          {
+            "name": "matrix/indices",
+            "shape": [
+              113471052
+            ],
+            "dtype": "int64"
+          },
+          {
+            "name": "matrix/indptr",
+            "shape": [
+              10971
+            ],
+            "dtype": "int64"
+          },
+          {
+            "name": "matrix/shape",
+            "shape": [
+              2
+            ],
+            "dtype": "int32"
+          }
+        ],
+        "samples": 10970,
+        "features": {
+          "Peaks": 111743,
+          "Gene Expression": 36601
+        },
+        "stored_entries": 113471052,
+        "shape": [
+          148344,
+          10970
+        ],
+        "count_quality": {
+          "nonfinite": 0,
+          "negative": 0,
+          "explicit_zeros": 0,
+          "empty_observations": 0
+        },
+        "barcode_duplicates": 0,
+        "barcode_suffix_counts": {
+          "1": 10970
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "left": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_2/cell_annotations.csv",
+          "barcode"
+        ],
+        "right": [
+          "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_2/filtered_feature_bc_matrix.h5",
+          "matrix/barcodes"
+        ],
+        "shared": 10970,
+        "left_only": 0,
+        "right_only": 0
+      }
+    ],
+    "label_candidates": [
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_2/cell_annotations.csv",
+        "column": "predicted_cell_type",
+        "provenance": "predicted"
+      },
+      {
+        "path": "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_2/cell_annotations.csv",
+        "column": "predicted_cell_type_broad",
+        "provenance": "predicted"
+      }
+    ],
+    "batch_candidates": [],
+    "unsupported_count": 1,
+    "unsupported_examples": [
+      "/Users/cassixchen/Desktop/unc/BIOS774/proj4/data/dataset_2/annotation_provenance.json"
+    ],
+    "errors": []
+  },
+  "batch_assessment": {
+    "status": "insufficient_information",
+    "reason": "Technical batch effects cannot be established without verified batch groups."
+  },
+  "multimodality": true,
+  "structure": "structured",
+  "annotation_provenance": {
+    "file": "cell_annotations.csv",
+    "method": "CellTypist",
+    "source_modality": "RNA expression",
+    "preprocessing": "Library-size normalization to 10000 followed by log1p",
+    "majority_voting": false,
+    "columns": {
+      "predicted_cell_type": {
+        "model": "Immune_All_Low.pkl"
+      },
+      "predicted_cell_type_broad": {
+        "model": "Immune_All_High.pkl"
+      }
+    },
+    "limitation": "Predicted annotations are not independent ground truth; broad and detailed predictions were generated independently from RNA."
+  }
+}

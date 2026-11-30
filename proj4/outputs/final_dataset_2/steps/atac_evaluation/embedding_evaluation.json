@@ -1,0 +1,13 @@
+{
+    "metric": "trustworthiness",
+    "n_neighbors": 15,
+    "n_training_samples": 3000,
+    "n_evaluation_samples": 500,
+    "methods": {
+        "umap": {
+            "preprocessing": "none",
+            "train_trustworthiness": 0.8246917179860411,
+            "eval_trustworthiness": 0.8316173305380853
+        }
+    }
+}

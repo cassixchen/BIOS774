@@ -1,0 +1,29 @@
+{
+  "id_columns": [
+    "sample_id"
+  ],
+  "label_columns": [
+    "predicted_cell_type_broad",
+    "predicted_cell_type"
+  ],
+  "metadata_columns": [
+    "confidence",
+    "confidence_broad"
+  ],
+  "plot_categories": [
+    "B cells",
+    "DC",
+    "Double-positive thymocytes",
+    "HSC/MPP",
+    "ILC",
+    "Macrophages",
+    "Megakaryocyte precursor",
+    "Monocytes",
+    "Myelocytes",
+    "Plasma cells",
+    "T cells",
+    "pDC"
+  ],
+  "view": "mod1",
+  "preprocessing": "train-fitted standardization; integrated blocks divided by sqrt(feature count)"
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "figure": "figures/rna_atac_integration_umap_eval.png",
+    "status": "interpreted",
+    "observations": [
+      "The axes are UMAP1 and UMAP2; points are colored by predicted cell type.",
+      "Most points labeled T cells form a broad lower region, with additional points extending toward the center and upper part of the plot.",
+      "Most points labeled Monocytes occupy a right-hand region, with some overlap or proximity to T-cell-labeled points near its left edge.",
+      "Most points labeled B cells form a compact, separated group on the left. Many points labeled ILC form a smaller group between that cluster and the central T-cell region.",
+      "A few points with other predicted labels appear as isolated points or small groups."
+    ],
+    "limitations": [
+      "The colors represent RNA-derived predicted annotations, not independent ground truth.",
+      "The two-dimensional layout and apparent separation do not quantitatively validate the integration or establish distinct biological populations.",
+      "Rare predicted labels have few visible points, limiting interpretation of their spatial patterns."
+    ]
+  },
+  {
+    "figure": "figures/atac_umap_eval.png",
+    "status": "interpreted",
+    "observations": [
+      "The axes are UMAP1 and UMAP2; points are colored by predicted cell type.",
+      "Most points labeled T cells occupy a broad lower-right region. Points labeled B cells and ILC overlap or sit near its upper edge.",
+      "Many points labeled Monocytes form a separated upper-left group, while other Monocyte-labeled points occur closer to the central and right-hand regions.",
+      "Compared with the integrated view, B-cell-labeled points appear less distinctly separated from other predicted labels."
+    ],
+    "limitations": [
+      "The displayed labels are RNA-derived predictions and are descriptive metadata for this ATAC view.",
+      "Visual proximity and separation in UMAP do not establish quantitative neighborhood preservation or biological validity.",
+      "The ATAC and integrated axes have independent coordinate systems, so their positions and distances cannot be compared directly."
+    ]
+  },
+  {
+    "figure": "figures/rna_umap_eval.png",
+    "status": "interpreted",
+    "observations": [
+      "The axes are UMAP1 and UMAP2; points are colored by predicted cell type.",
+      "Most points labeled T cells occupy a broad central-to-right region, with additional points extending upward.",
+      "Most points labeled Monocytes occupy a region to the left of the main T-cell-labeled region, with some overlap near their boundary and a separate small group farther left.",
+      "Most points labeled B cells form a compact group below the main cloud, while many ILC-labeled points form a smaller group nearby.",
+      "As in the integrated view, the main B-cell-labeled group appears more visibly separated than in the ATAC view. A few points with other predicted labels appear isolated or in small groups."
+    ],
+    "limitations": [
+      "The annotations were predicted from RNA and are not independent ground truth; their correspondence with RNA structure may reflect that dependence.",
+      "Visual separation does not establish cell populations or quantitatively validate the representation.",
+      "UMAP coordinates are independently oriented and scaled across views; apparent shapes and distances should not be directly compared."
+    ]
+  }
+]

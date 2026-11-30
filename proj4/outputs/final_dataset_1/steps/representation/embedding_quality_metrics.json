@@ -1,0 +1,18 @@
+{
+  "n_paired_samples": 500,
+  "positive_cosine_mean": 0.2879881868735681,
+  "positive_cosine_std": 0.16995013630814151,
+  "negative_cosine_mean": 0.0009040774299376691,
+  "negative_cosine_std": 0.16342831155251664,
+  "positive_negative_cosine_gap": 0.28708410944363044,
+  "positive_vs_negative_pairwise_auc_estimate": 0.88572,
+  "alignment_mean_squared_distance": 1.4240236262528636,
+  "uniformity_mod1": -3.766677818894467,
+  "uniformity_mod2": -3.6814070644704917,
+  "effective_rank_mod1": 45.647480943426146,
+  "effective_rank_mod2": 42.625690752544884,
+  "embedding_dimension": 64,
+  "uniformity_and_auc_sampled_pairs": 100000,
+  "random_seed": 42,
+  "interpretation": "Cosine scores and alignment are cross-modal; uniformity and effective rank are within-modality. Low alignment, lower uniformity, and higher effective rank can be favorable but are not standalone proof of semantic quality."
+}

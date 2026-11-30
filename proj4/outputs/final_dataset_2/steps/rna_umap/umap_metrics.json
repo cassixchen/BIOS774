@@ -1,0 +1,12 @@
+{
+    "method": "UMAP",
+    "n_training_samples": 3000,
+    "n_evaluation_samples": 500,
+    "n_features": 50,
+    "n_components": 2,
+    "n_neighbors": 15,
+    "min_dist": 0.1,
+    "metric": "euclidean",
+    "random_state": 42,
+    "preprocessing": "none"
+}
